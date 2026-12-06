@@ -3,11 +3,15 @@
  * Toda interação é DOM. Nenhuma lógica de jogo aqui.
  */
 
-const TEAL = '#00D4B8';
-const AMBER = '#FFB020';
-const RED = '#FF5A5A';
-const TRACK = 'rgba(255,255,255,0.12)';
-const MUTED = '#8FA3B8';
+/* Paleta "Sala de crise": tinta → carmim → carmim escuro.
+   Bom = tinta (no prazo, sem alarde), apertando = carmim,
+   crítico = carmim escuro. Nunca navy/teal/âmbar. */
+const INK = '#111111';
+const CARMINE = '#B91C1C';
+const CARMINE_DARK = '#7F1D1D';
+const TRACK = '#E7E5E4';
+const MUTED = '#78716C';
+const MONO = `ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace`;
 
 /** Desenha o relógio circular de 72h em um <canvas>. */
 export function drawClock(
@@ -30,7 +34,7 @@ export function drawClock(
   const cy = size / 2;
   const radius = size / 2 - 10;
   const fraction = Math.max(0, hoursRemaining / totalHours);
-  const color = fraction > 0.5 ? TEAL : fraction > 0.25 ? AMBER : RED;
+  const color = fraction > 0.5 ? INK : fraction > 0.25 ? CARMINE : CARMINE_DARK;
 
   // Trilha
   ctx.beginPath();
@@ -63,14 +67,14 @@ export function drawClock(
     ctx.stroke();
   }
 
-  // Texto central
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = `800 ${Math.round(size * 0.22)}px system-ui, sans-serif`;
+  // Texto central — números tabulares em mono, como um carimbo de prazo.
+  ctx.fillStyle = '#111111';
+  ctx.font = `800 ${Math.round(size * 0.22)}px ${MONO}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(`${hoursRemaining}h`, cx, cy - size * 0.06);
   ctx.fillStyle = color;
-  ctx.font = `600 ${Math.round(size * 0.075)}px system-ui, sans-serif`;
+  ctx.font = `700 ${Math.round(size * 0.068)}px ${MONO}`;
   ctx.fillText(
     fraction > 0.5 ? 'DENTRO DO PRAZO' : fraction > 0.25 ? 'PRAZO APERTANDO' : 'PRAZO CRÍTICO',
     cx,
@@ -117,14 +121,14 @@ export function drawTimeline(
 
   // Rótulos das extremidades
   ctx.fillStyle = MUTED;
-  ctx.font = '600 11px system-ui, sans-serif';
+  ctx.font = `700 11px ${MONO}`;
   ctx.textAlign = 'left';
   ctx.fillText('0h — incidente', pad, y - 18);
   ctx.textAlign = 'right';
   ctx.fillText('72h — prazo', width - pad, y - 18);
 
-  // Pontos das decisões
-  const colors = { boa: TEAL, ruim: RED, neutra: AMBER } as const;
+  // Pontos das decisões — acerto = tinta, erro = carmim, neutra = cinza.
+  const colors = { boa: INK, ruim: CARMINE, neutra: MUTED } as const;
   dots.forEach((dot, i) => {
     const x = xFor(dot.hour);
     ctx.beginPath();
@@ -133,11 +137,11 @@ export function drawTimeline(
     ctx.fill();
     ctx.beginPath();
     ctx.arc(x, y, 7, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.strokeStyle = '#FAFAF9';
     ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.fillStyle = MUTED;
-    ctx.font = '600 10px system-ui, sans-serif';
+    ctx.font = `700 10px ${MONO}`;
     ctx.textAlign = 'center';
     ctx.fillText(`D${i + 1}`, x, y + 20);
   });

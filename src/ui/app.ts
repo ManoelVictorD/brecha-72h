@@ -78,7 +78,7 @@ export class App {
 
     const hero = el('div', 'hero');
     hero.append(
-      el('p', 'eyebrow', 'TREINADOR DE RESPOSTA A INCIDENTE · LGPD'),
+      el('p', 'eyebrow', 'SALA DE CRISE · DOSSIÊ DE RESPOSTA A INCIDENTE · LGPD'),
       el('h1', 'hero-title', 'Brecha 72h'),
       el(
         'p',

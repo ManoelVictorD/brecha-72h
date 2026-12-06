@@ -78,3 +78,10 @@ corrigidos no mesmo padrão já aplicado em preco-certo/repreco-27:
   corrige ainda 13 MEDIUMs/LOWs do vite e o esbuild 0.24.2 → 0.25.12,
   que corrige o GHSA-67mh-4wv8-2f99 — todos só no dev server local).
   Verificado: 51/51 testes, lint e build passam com o bump.
+- **zod 3.24.1 — HIGH (GHSA-mrhx-c7xc-m3w5).** Zod < 4.6.6 pode exaurir
+  memória validando coleções com restrições oversized. CORRIGIDO: zod
+  3.24.1 → 4.6.7 (major 3→4; a API usada — `z.object`, `.parse()`,
+  `.safeParse()`, `error.issues` — é idêntica na v4). Verificado:
+  typecheck, lint, 51/51 testes e build passam. O advisory é tão recente
+  que o Dependabot ainda não o listava quando o audit do CI o expôs — o
+  audit do lockfile completo é que o revelou.

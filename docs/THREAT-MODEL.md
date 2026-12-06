@@ -42,19 +42,21 @@
 
 ## Riscos aceitos (registrados, não ignorados)
 
-1. **@vitest/mocker — MEDIUM (GHSA-82fw-gwwq-j7x9 e GHSA-qxg6-89mg-rqv8).**
-   Path Traversal / injeção de mock no vitest 3.2.7 (faixa >= 2.1.0,
-   < 4.1.11); o fix exige vitest 4.1.12 (major). Aceito por enquanto: é
-   devDependency (só roda nos testes, nunca no site nem no build de
-   produção) e o audit bloqueante é só alta/crítica, então não trava o
-   CI. Revisitar quando o vitest 4.x for avaliado.
-2. **@eslint/plugin-kit 0.2.8 — MEDIUM (GHSA-xffm-g5w8-qvg7).** ReDoS no
-   lint. Só afeta `npm run lint` (local/CI). O fix é 0.3.4 (via bump do
-   eslint 9.18.0, fixado exato). Aceito; correção via Dependabot.
-3. **Advisories MEDIUM/LOW transitórios de dev (minimatch).** Afetam só a
-   toolchain de build/teste, nunca o bundle; os fixes exigem majors
-   transitórios. Aceito: o audit bloqueante (high+) passa; acompanhamento
-   pelo Dependabot.
+1. **@vitest/mocker — CORRIGIDO em 06/12/2026 (pente fino final).** O item
+   acima estava desatualizado: o vitest já está em 5.1.2 (lockfile) e não há
+   mais alerta aberto do Dependabot para GHSA-82fw-gwwq-j7x9 nem
+   GHSA-qxg6-89mg-rqv8. Verificado: `GET /dependabot/alerts?state=open` = 0.
+2. **@eslint/plugin-kit 0.2.8 — LOW (GHSA-xffm-g5w8-qvg7), não MEDIUM.**
+   Correção da severidade: o advisory é LOW (ReDoS no parser de comentários
+   de configuração, só em `npm run lint`, local/CI). O fix é 0.3.4, via bump
+   do eslint 9.18.0 → 10.16.0 (PR #8 aberto; o CI dele falha no step Lint —
+   requer avaliação planejada do major do eslint). O Dependabot não abriu
+   alerta para ele (o Scorecard/OSV o lista: Vulnerabilities 9). Aceito por
+   enquanto: dev-only, sem exposição em runtime. Gatilho de revisita: merge
+   do PR #8 (eslint 10). Prazo máximo: 31/12/2026 (revisão mensal).
+3. **Advisories MEDIUM/LOW transitórios de dev (minimatch) — CORRIGIDO.**
+   O minimatch já está em 11.0.10 (lockfile) e não há mais alerta aberto.
+   Verificado: `GET /dependabot/alerts?state=open` = 0.
 
 ## Vulnerabilidades HIGH/CRÍTICA — CORRIGIDAS em 06/12/2026
 
@@ -85,3 +87,34 @@ corrigidos no mesmo padrão já aplicado em preco-certo/repreco-27:
   typecheck, lint, 51/51 testes e build passam. O advisory é tão recente
   que o Dependabot ainda não o listava quando o audit do CI o expôs — o
   audit do lockfile completo é que o revelou.
+
+## Conformidade — baseline v2.1 (pente fino final 2026-12-06)
+
+Verificação item a item (A1–A28 + §3) em 2026-12-06. Itens com
+ressalva documentada abaixo; o restante passa sem ressalva.
+
+- **Scorecard (A18):** workflow verde; checks abaixo de 10 em 06/12/2026:
+  - Maintained 0 — repositório criado há menos de 90 dias; resolve sozinho com o tempo.
+  - CodeReview 0 — 0 changesets aprovados por revisão; por decisão (A15: sem exigência de PR, para não quebrar push via API/bot).
+  - Fuzzing 0 — N/A: site estático, sem alvo fuzzável (sem servidor nem parser de rede).
+  - CIIBestPractices 0 — selo OpenSSF Best Practices não solicitado (P2, processo externo; avaliar depois).
+  - PinnedDependencies 8 — `pip install semgrep` sem hash (o Scorecard exige hash); todas as Actions estão fixadas por SHA (A17). Melhoria P2: avaliar instalação do Semgrep com hash.
+  - CITests 6 — 4 de 6 PRs mergeados com CI de testes; os 2 restantes são anteriores ao CI atual.
+  - Vulnerabilities 9 — 1 advisory LOW aberto no OSV (@eslint/plugin-kit, item 2 acima); nenhum alerta do Dependabot.
+- **SBOM (A25):** sem releases no GitHub — o deploy é o build do Pages
+  a partir do lockfile versionado, que lista todas as dependências com
+  versão e hash de integridade (é o inventário de componentes do artefato
+  publicado). Sem artefato de release para anexar SBOM; motivo registrado.
+- **Plano de incidente (A26):** ver `SECURITY.md`, seção "Resposta a
+  incidente" (quem, conter, prazo, comunicar, registrar).
+- **Domínio (A27):** N/A — o projeto não tem domínio próprio (publicado
+  no subdomínio padrão do GitHub Pages).
+- **Monitoramento (A28):** workflow `.github/workflows/uptime.yml`
+  (diário, 07:00 BRT) verifica HTTP 200 do site publicado; falha do run
+  notifica o dono do repositório. Alertas do GitHub (Dependabot, code
+  scanning, secret scanning) ativos.
+- **Padrões não-provedor + validity checks (A5):** tentativa de habilitar
+  via API em 06/12/2026 retornou HTTP 200 sem alterar os status
+  (continuam `disabled`) — não há padrão customizado definido, então não
+  há o que verificar; reavaliar via interface do GitHub se um padrão
+  customizado for criado.

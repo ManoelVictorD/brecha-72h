@@ -41,3 +41,20 @@ correspondente e a calculadora de multa é uma **estimativa educativa** baseada
 na metodologia pública da Resolução CD/ANPD nº 4/2023 — não é parecer
 jurídico e não substitui a assessoria de um profissional. Em caso de incidente
 real, acione o encarregado (DPO) e assessoria jurídica.
+
+## Resposta a incidente
+
+Se uma vulnerabilidade ou incidente for encontrado neste projeto:
+
+1. **Quem age:** o mantenedor (Manoel Victor Duarte) — reporte privado
+   conforme a seção acima; nada é divulgado antes da correção.
+2. **Conter:** remover ou neutralizar a causa (reverter o commit, corrigir a
+   dependência, invalidar o que houver); se houver segredo exposto, revogar
+   e trocar imediatamente.
+3. **Prazo:** vulnerabilidade crítica em até 24h; alta em até 7 dias;
+   demais conforme a severidade (resposta ao reporte em até 5 dias úteis).
+4. **Comunicar:** avisar quem usa o projeto (CHANGELOG/README/advisory do
+   GitHub) quando houver impacto em quem usa.
+5. **Registrar:** anotar o ocorrido e a correção no THREAT-MODEL
+   (`docs/THREAT-MODEL.md`) — o que aconteceu, o que foi feito e o que
+   impede que aconteça de novo.

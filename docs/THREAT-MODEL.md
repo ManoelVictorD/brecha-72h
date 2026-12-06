@@ -43,21 +43,38 @@
 ## Riscos aceitos (registrados, não ignorados)
 
 1. **@vitest/mocker — MEDIUM (GHSA-82fw-gwwq-j7x9 e GHSA-qxg6-89mg-rqv8).**
-   Path Traversal / injeção de mock no vitest 3.0.4 (faixa >= 2.1.0,
+   Path Traversal / injeção de mock no vitest 3.2.7 (faixa >= 2.1.0,
    < 4.1.11); o fix exige vitest 4.1.12 (major). Aceito por enquanto: é
    devDependency (só roda nos testes, nunca no site nem no build de
    produção) e o audit bloqueante é só alta/crítica, então não trava o
    CI. Revisitar quando o vitest 4.x for avaliado.
-2. **esbuild 0.24.2 — MEDIUM (GHSA-67mh-4wv8-2f99).** O dev server do
-   esbuild aceita requisições de qualquer site. Só afeta `vite dev`
-   (localhost, em desenvolvimento) — nunca o build de produção nem o
-   Pages. O fix exige esbuild 0.25.0 (via bump do vite 6.0.7, fixado
-   exato). Aceito: sem exposição em produção; correção via Dependabot
-   quando o vite for atualizado.
-3. **@eslint/plugin-kit 0.2.8 — MEDIUM (GHSA-xffm-g5w8-qvg7).** ReDoS no
+2. **@eslint/plugin-kit 0.2.8 — MEDIUM (GHSA-xffm-g5w8-qvg7).** ReDoS no
    lint. Só afeta `npm run lint` (local/CI). O fix é 0.3.4 (via bump do
    eslint 9.18.0, fixado exato). Aceito; correção via Dependabot.
-4. **Advisories MEDIUM/LOW transitórios de dev (minimatch).** Afetam só a
+3. **Advisories MEDIUM/LOW transitórios de dev (minimatch).** Afetam só a
    toolchain de build/teste, nunca o bundle; os fixes exigem majors
    transitórios. Aceito: o audit bloqueante (high+) passa; acompanhamento
    pelo Dependabot.
+
+## Vulnerabilidades HIGH/CRÍTICA — CORRIGIDAS em 06/12/2026
+
+O `npm audit --audit-level=high` do CI passou a cobrir o lockfile inteiro
+(antes era `--omit=dev`, que não auditava nada — o repo não tem
+dependencies de runtime) e expôs 2 CRITICAL + 2 HIGH nas devDeps. Todos
+corrigidos no mesmo padrão já aplicado em preco-certo/repreco-27:
+
+- **tinypool 1.1.1 — 2× CRITICAL RCE (GHSA-5gmw-xhrv-c9v3,
+  GHSA-85c8-ppgw-ccpr).** Prototype Pollution gadget em worker options.
+  CORRIGIDO: `overrides` no `package.json` fixa tinypool em 2.2.0
+  (o vitest 3.2.7 ainda puxa tinypool ^1.1.1 — sem o override o audit
+  continuaria vermelho).
+- **vitest 3.0.4 — 2× CRITICAL (GHSA-5xrq-8626-4rwp, Vitest UI server;
+  GHSA-9crc-q9x8-hgqq, RCE via site malicioso com o dev server aberto).**
+  CORRIGIDO: vitest 3.0.4 → 3.2.7 (minor dentro do 3.x; ambas as falhas
+  só existem com o servidor de dev/teste aberto, nunca no site publicado).
+- **vite 6.0.7 — 2× HIGH (GHSA-587h-7wmj-h5pm, launch-editor no Windows;
+  GHSA-p9ff-h696-f583, leitura de arquivo via WebSocket do dev server).**
+  CORRIGIDO: vite 6.0.7 → 6.4.6 (minor dentro do 6.x; o mesmo bump
+  corrige ainda 13 MEDIUMs/LOWs do vite e o esbuild 0.24.2 → 0.25.12,
+  que corrige o GHSA-67mh-4wv8-2f99 — todos só no dev server local).
+  Verificado: 51/51 testes, lint e build passam com o bump.

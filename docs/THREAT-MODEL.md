@@ -20,7 +20,7 @@
 | XSS via conteúdo de cenário | JSON de cenário com HTML injetado | Baixa (JSON é local e versionado) | Médio | UI construída com `textContent` (nunca `innerHTML` com conteúdo de cenário); sem `eval`; CSP via `<meta>` |
 | Vazamento de segredo no histórico | Commit acidental de credencial | Baixa | Alto | Gitleaks com varredura de histórico completo no CI (bloqueante); `.gitignore` cobre `.env`; o projeto não usa segredo nenhum |
 | Dependência vulnerável | Pacote npm comprometido | Média | Médio | `npm audit` no CI (nível high+), Dependabot semanal, lockfile versionado, sem `latest` solto |
-| Site adulterado (Pages) | Comprometimento da conta GitHub | Baixa | Médio | Deploy só via Actions com `id-token` (OIDC); branch `main` protegida por workflow; sem token de longa duração no repo |
+| Site adulterado (Pages) | Comprometimento da conta GitHub | Baixa | Médio | Deploy só via Actions com `id-token` (OIDC); branch `main` protegida (status checks obrigatórios do CI — lint+testes+build, Gitleaks, Trivy, Semgrep, CodeQL — sem exigência de PR; force-push e deleção bloqueados); sem token de longa duração no repo |
 | Falsa sensação de preparo | Jogador confunde o jogo com treinamento formal | Média | Médio | Disclaimer explícito: o jogo treina conceitos, não substitui plano de resposta a incidentes, DPO ou assessoria jurídica |
 
 ## O que este projeto NÃO faz (por design)

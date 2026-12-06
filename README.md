@@ -124,6 +124,19 @@ do tempo.
 - Sem segredos no código, no histórico ou nos logs.
 - Ver [`SECURITY.md`](SECURITY.md) para reportar vulnerabilidades.
 
+## Próximos passos / Roadmap (v2)
+
+A v1 é a versão recomendada; as expansões abaixo já estão definidas e documentadas (sem promessa de prazo):
+
+- **Editor de cenários** — criar/editar cenários no navegador (JSON com validação visual) e compartilhar por arquivo.
+- **Mais cenários** — vazamento por fornecedor (operador), incidente em órgão público (sem multa pecuniária — só sanções não pecuniárias, art. 52, §3º), ataque à cadeia de suprimentos.
+- **Modo treino guiado** — após cada decisão, explicação do porquê (hoje o "porquê" aparece no relatório final).
+- **Modo cronometrado real** — o relógio corre em tempo real (1 segundo de jogo = 1 minuto de incidente), com pausa.
+- **Acessibilidade** — modo alto contraste e narração das cartas.
+- **PWA** — instalável e offline (o jogo já é 100% local; falta o manifest).
+
+Detalhes em [`docs/architecture.md`](docs/architecture.md).
+
 ## Licença
 
 MIT — ver [`LICENSE`](LICENSE).

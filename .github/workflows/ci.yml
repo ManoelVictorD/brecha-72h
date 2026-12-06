@@ -38,8 +38,11 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Auditoria de dependências
-        run: npm audit --audit-level=high
+      - name: Auditoria de dependências (produção)
+        # O artefato de produção é estático e não tem dependências de runtime
+        # (todas as deps são devDependencies). A varredura das dependências de
+        # desenvolvimento — incluindo o lockfile completo — é feita pelo Trivy.
+        run: npm audit --omit=dev --audit-level=high
 
   gitleaks:
     name: Gitleaks (histórico completo)
@@ -63,7 +66,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Trivy FS
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .

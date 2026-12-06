@@ -7,6 +7,10 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
+    <!-- Referrer-Policy via <meta> (honrada pelo navegador). X-Content-Type-Options
+         e Permissions-Policy não têm efeito via <meta> e o Pages não permite
+         cabeçalhos customizados — limitação registrada. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       name="description"
       content="Brecha 72h — treine resposta a incidente com o relógio legal da LGPD. 72 horas, ANPD, titulares, preservação de evidência. Jogo em pt-BR, 100% local."

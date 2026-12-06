@@ -38,11 +38,11 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Auditoria de dependências (produção)
-        # O artefato de produção é estático e não tem dependências de runtime
-        # (todas as deps são devDependencies). A varredura das dependências de
-        # desenvolvimento — incluindo o lockfile completo — é feita pelo Trivy.
-        run: npm audit --omit=dev --audit-level=high
+      - name: Auditoria de dependências (lockfile completo)
+        # Antes: `npm audit --omit=dev` — mas o repo NÃO tem dependencies de
+        # runtime (só devDependencies), então o audit não cobria nada. O
+        # lockfile inteiro passa a ser auditado (o Trivy já o varria também).
+        run: npm audit --audit-level=high
 
   gitleaks:
     name: Gitleaks (histórico completo)
@@ -90,3 +90,36 @@ jobs:
         run: pipx install semgrep==1.188.0 || pip install --break-system-packages semgrep==1.188.0
       - name: Semgrep — varredura SAST (ERROR bloqueia)
         run: semgrep scan --config auto --severity ERROR --error --exclude node_modules --exclude dist --exclude package-lock.json --exclude target --exclude .pio --exclude coverage
+
+  codeql:
+    name: CodeQL (security-extended)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: CodeQL — init (query pack security-extended)
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+
+      - name: CodeQL — análise
+        uses: github/codeql-action/analyze@v3
+
+  dependency-review:
+    name: Dependency review (PR)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Dependency review — bloqueia PR que introduza dependência vulnerável
+        uses: actions/dependency-review-action@v4

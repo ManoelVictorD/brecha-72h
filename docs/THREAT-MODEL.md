@@ -39,3 +39,25 @@
 - [x] Dependabot (npm + GitHub Actions).
 - [x] SECURITY.md com canal de reporte.
 - [x] Testes automatizados de "cenário vencível" e de teto da multa (R$ 50 mi).
+
+## Riscos aceitos (registrados, não ignorados)
+
+1. **@vitest/mocker — MEDIUM (GHSA-82fw-gwwq-j7x9 e GHSA-qxg6-89mg-rqv8).**
+   Path Traversal / injeção de mock no vitest 3.0.4 (faixa >= 2.1.0,
+   < 4.1.11); o fix exige vitest 4.1.12 (major). Aceito por enquanto: é
+   devDependency (só roda nos testes, nunca no site nem no build de
+   produção) e o audit bloqueante é só alta/crítica, então não trava o
+   CI. Revisitar quando o vitest 4.x for avaliado.
+2. **esbuild 0.24.2 — MEDIUM (GHSA-67mh-4wv8-2f99).** O dev server do
+   esbuild aceita requisições de qualquer site. Só afeta `vite dev`
+   (localhost, em desenvolvimento) — nunca o build de produção nem o
+   Pages. O fix exige esbuild 0.25.0 (via bump do vite 6.0.7, fixado
+   exato). Aceito: sem exposição em produção; correção via Dependabot
+   quando o vite for atualizado.
+3. **@eslint/plugin-kit 0.2.8 — MEDIUM (GHSA-xffm-g5w8-qvg7).** ReDoS no
+   lint. Só afeta `npm run lint` (local/CI). O fix é 0.3.4 (via bump do
+   eslint 9.18.0, fixado exato). Aceito; correção via Dependabot.
+4. **Advisories MEDIUM/LOW transitórios de dev (minimatch).** Afetam só a
+   toolchain de build/teste, nunca o bundle; os fixes exigem majors
+   transitórios. Aceito: o audit bloqueante (high+) passa; acompanhamento
+   pelo Dependabot.

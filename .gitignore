@@ -1,0 +1,22 @@
+# Node
+node_modules/
+dist/
+coverage/
+*.log
+npm-debug.log*
+
+# Vite / build
+.vite/
+*.local
+
+# Editor / SO
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Env (nunca commitar segredos)
+.env
+.env.*
+!.env.example

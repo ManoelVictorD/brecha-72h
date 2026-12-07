@@ -145,9 +145,17 @@ ressalva documentada abaixo; o restante passa sem ressalva.
 - **A26 (plano de incidente):** `docs/INCIDENT-RESPONSE.md` criado.
 - **A25 (SBOM):** job `sbom` no CI (`npm sbom`, CycloneDX, artefato
   `sbom-cyclonedx`).
-- **Scorecard (A18):** os alertas VulnerabilitiesID, PinnedDependenciesID
-  e CITestsID de 06/12/2026 eram do scan anterior ao pente fino (o repo
-  tem 0 alertas Dependabot abertos e CI com testes); re-verificar após o
-  re-run do Scorecard desta correção. Fuzzing, CIIBestPractices,
-  Maintained e CodeReview seguem estruturais (ver seção v2.1 acima).
+- **Scorecard (A18) — re-verificado 2026-12-07:** re-run do Scorecard
+  (run 47822112474, 12:38 UTC) concluído com sucesso sobre o HEAD
+  7d51f47d. O alerta SASTID FECHOU (SAST agora 10/10). Os demais
+  permanecem com o motivo real: PinnedDependencies 9 (`pipx install
+  semgrep` sem hash no `ci.yml:102`; todas as Actions fixadas por SHA —
+  melhoria: instalar o Semgrep com hash fixo), CITests 6 (4 de 6 PRs
+  mergeados com CI de testes — histórico, sobe com novos PRs),
+  Vulnerabilities 9 (1 advisory LOW: GHSA-xffm-g5w8-qvg7,
+  `@eslint/plugin-kit` ReDoS, só no dev server local; o Dependabot não
+  abre alerta para ele — 0 alertas Dependabot abertos), Fuzzing 0,
+  CIIBestPractices 0, Maintained 0 e CodeReview 0 (estruturais — ver
+  seção v2.1 acima). Nenhum deles é bloqueante: o workflow do Scorecard
+  está presente e verde (A18), e as causas estão documentadas aqui.
 - **Testes:** 51 → 80 (29 vetores adversários novos).

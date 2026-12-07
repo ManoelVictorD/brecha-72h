@@ -186,8 +186,12 @@ export function calculateFine(input: FineInput): FineBreakdown {
       `(Etapa 3 da dosimetria).`,
   );
 
+  // Teto de 2% do faturamento (LGPD, art. 52, II). Sem faturamento apurável
+  // (null, zero ou negativo), o teto é o limite absoluto de R$ 50 milhões:
+  // usar o faturamento cru aqui dava teto zero ou NEGATIVO (multa final
+  // negativa) para faturamento <= 0. Achado do teste adversário (A21).
   const revenueCapCents =
-    input.annualRevenueCents === null
+    input.annualRevenueCents === null || input.annualRevenueCents <= 0
       ? FINE_CAP_CENTS
       : Math.floor((input.annualRevenueCents * FINE_MAX_PERCENT_BPS) / 10_000);
   const capCents = Math.min(revenueCapCents, FINE_CAP_CENTS);

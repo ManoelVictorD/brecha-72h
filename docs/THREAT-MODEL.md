@@ -118,3 +118,36 @@ ressalva documentada abaixo; o restante passa sem ressalva.
   (continuam `disabled`) — não há padrão customizado definido, então não
   há o que verificar; reavaliar via interface do GitHub se um padrão
   customizado for criado.
+
+## Correção — baseline v2.3 (2026-12-07)
+
+- **A12 (CI "vermelho" — falso positivo da auditoria):** o run de CI com
+  falha em 06/12 21:04 (run 47701578831) era um `pull_request` do
+  Dependabot ("Bump eslint 9.18.0 → 10.16.0", PR #8), não um push ao
+  `main`. O último push ao `main` antes da auditoria (run 47701290525,
+  06/12 21:01) estava verde, e lint + 51 testes + build passam
+  localmente no HEAD. A causa da falha no PR: o ESLint 10 (major) não é
+  suportado pelo `@typescript-eslint` 8.x. Correção: PR #8 fechado e
+  major do `eslint` (≥ 10) ignorado no `.github/dependabot.yml` até sair
+  um `@typescript-eslint` compatível.
+- **A34 (`actions.lock`):** lockfile gerado + job `lockfile` no CI
+  (`gh actions-lock --verify`); `zizmor` 1.33.1 no CI (job `zizmor`,
+  action `zizmorcore/zizmor-action` v0.9.2 fixada por SHA) e local — 0
+  achados após as correções (`persist-credentials: false` em todos os
+  checkouts; permissões do Pages no nível do job; cooldown de 7 dias no
+  Dependabot).
+- **A21 (teste adversário):** suíte em
+  `src/engine/__tests__/adversarial.test.ts` (29 vetores) +
+  `docs/TESTE-ADVERSARIO.md`, executada localmente. Achados corrigidos
+  na mesma passada: relógio inflável com carta de custo negativo
+  (`engine.ts`), multa negativa com faturamento ≤ 0 (`fine.ts`) e
+  recordes perdidos com `localStorage` em array (`records.ts`).
+- **A26 (plano de incidente):** `docs/INCIDENT-RESPONSE.md` criado.
+- **A25 (SBOM):** job `sbom` no CI (`npm sbom`, CycloneDX, artefato
+  `sbom-cyclonedx`).
+- **Scorecard (A18):** os alertas VulnerabilitiesID, PinnedDependenciesID
+  e CITestsID de 06/12/2026 eram do scan anterior ao pente fino (o repo
+  tem 0 alertas Dependabot abertos e CI com testes); re-verificar após o
+  re-run do Scorecard desta correção. Fuzzing, CIIBestPractices,
+  Maintained e CodeReview seguem estruturais (ver seção v2.1 acima).
+- **Testes:** 51 → 80 (29 vetores adversários novos).

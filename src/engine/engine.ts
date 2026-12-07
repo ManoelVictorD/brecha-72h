@@ -139,7 +139,13 @@ export function applyDecision(
   };
 
   const hourUsed = TOTAL_HOURS - state.hoursRemaining;
-  next.hoursRemaining = state.hoursRemaining - card.costHours;
+  // O relógio é invariante 0..72: carta com custo negativo (só possível
+  // construindo a carta à mão — o parseScenario rejeita costHours fora de
+  // 1..72) não pode inflar o relógio acima de 72h. Teste adversário A21.
+  next.hoursRemaining = Math.max(
+    0,
+    Math.min(TOTAL_HOURS, state.hoursRemaining - card.costHours),
+  );
   next.containment = clamp0to100(
     state.containment + (card.effects.containment ?? 0),
   );

@@ -11,6 +11,9 @@
          e Permissions-Policy não têm efeito via <meta> e o Pages não permite
          cabeçalhos customizados — limitação registrada. -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Favicon próprio (public/favicon.svg): sem ele, todo navegador
+         pede /favicon.ico, recebe 404 e registra erro no console (A39). -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta
       name="description"
       content="Brecha 72h — treine resposta a incidente com o relógio legal da LGPD. 72 horas, ANPD, titulares, preservação de evidência. Jogo em pt-BR, 100% local."
@@ -22,3 +25,4 @@
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
+

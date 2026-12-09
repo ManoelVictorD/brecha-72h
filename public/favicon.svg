@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon do brecha-72h: "72" carmim sobre tinta — o relógio legal
+       de 72 horas da LGPD. Paleta do site: tinta #111111, carmim #B91C1C
+       (acento primário), papel #FAFAF9. Criado em 09/12/2026: o site não
+       tinha favicon e todo navegador pedia /favicon.ico, recebia 404 e
+       registrava erro no console (A39). -->
+  <rect width="64" height="64" rx="14" fill="#111111" />
+  <text x="32" y="45" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="bold" fill="#B91C1C" text-anchor="middle">72</text>
+</svg>

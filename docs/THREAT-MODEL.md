@@ -159,3 +159,27 @@ ressalva documentada abaixo; o restante passa sem ressalva.
   seção v2.1 acima). Nenhum deles é bloqueante: o workflow do Scorecard
   está presente e verde (A18), e as causas estão documentadas aqui.
 - **Testes:** 51 → 80 (29 vetores adversários novos).
+
+## Auditoria dupla 09/12 — passada 2 (re-auditoria independente)
+
+- **CITestsID #29 (único alerta não-maturidade, sev low) — causa exata
+  identificada ao vivo:** o Scorecard avalia "4 de 6 PRs mergeados com
+  CI de testes" (score 6). Os 2 PRs sem teste verde são históricos, de
+  06/12: **#1** (bump `actions/deploy-pages` 4.0.5 → 5.0.1, merge
+  19:32:25Z) e **#5** (bump `actions/setup-node` 4.4.0 → 7.2.0, merge
+  19:33:37Z) — em ambos o check `Lint, testes e build` no head da PR
+  está `failure`, e as PRs foram mescladas com bypass de admin na
+  época. Os outros 4 PRs mergeados (#4, #12, #14, #16) têm o teste
+  verde. O CI atual roda testes em TODA PR (`on: pull_request` no
+  `ci.yml`, job `Lint, testes e build` com `npm test`) — não há causa
+  no código para corrigir. O probe NÃO está desatualizado: a avaliação
+  publicada em `securityscorecards.dev` é de 09/12 12:50:41Z sobre o
+  HEAD atual (ae33164) e ainda dá 6 — um novo run do Scorecard não
+  mudaria o placar (os dados são os mesmos 6 PRs). O alerta fecha
+  sozinho quando essas 2 PRs saírem da janela do probe (ou forem
+  diluídas por novos PRs mergeados com teste verde). Não dispensar o
+  alerta sem corrigir a causa — a causa é histórica e imutável, e o
+  registro aqui é o acompanhamento, não uma exceção.
+- **A32 (pages.yml):** o deploy do Pages construía com `node-version:
+  22` (flutuante) enquanto o `engines` exige `>=24.22.3` e o CI usa
+  24.22.3 — pinado para `24.22.3` nesta passada.

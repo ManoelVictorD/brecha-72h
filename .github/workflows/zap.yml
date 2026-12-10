@@ -33,19 +33,20 @@ jobs:
         uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
         with:
           target: 'https://manoelvictord.github.io/brecha-72h/'
-          cmd_options: '-J report.json'
           fail_action: false
           allow_issue_writing: false
           artifact_name: zap-baseline-report
+      # A ação gera report_json.json por padrão (não passar -J em cmd_options:
+      # o segundo -J sobrescreve o da ação e o upload do artefato falha).
       - name: Gate — falha somente em HIGH (A43)
         run: |
           python3 - <<'PY'
           import json, sys
           try:
-              with open("report.json", encoding="utf-8") as f:
+              with open("report_json.json", encoding="utf-8") as f:
                   data = json.load(f)
           except FileNotFoundError:
-              print("ERRO: report.json nao gerado — o scan ZAP nao completou; trate como falha.")
+              print("ERRO: report_json.json nao gerado — o scan ZAP nao completou; trate como falha.")
               sys.exit(1)
           high, med, low, info = [], [], [], []
           for site in data.get("site", []):

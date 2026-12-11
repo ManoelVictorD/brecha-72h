@@ -159,8 +159,18 @@ export function calculateFine(input: FineInput): FineBreakdown {
   const steps: string[] = [];
   const gradeLabel = { leve: 'leve', media: 'média', grave: 'grave' }[input.grade];
 
+  // A21 (passada 4, 11/12/2026): faturamento não-finito (NaN/Infinity) NÃO
+  // é faturamento apurável — o `<= 0` antigo era falso para NaN e o NaN
+  // propagava até finalCents. Sem faturamento apurável vai para o
+  // Apêndice II (faixas fixas), como null/zero/negativo. Em produção o
+  // valor vem de cenário validado por Zod (finito); isto é robustez A10.
+  const hasRevenue =
+    input.annualRevenueCents !== null &&
+    Number.isFinite(input.annualRevenueCents) &&
+    input.annualRevenueCents > 0;
+
   let baseCents: number;
-  if (input.annualRevenueCents === null || input.annualRevenueCents <= 0) {
+  if (!hasRevenue) {
     // Apêndice II — sem faturamento apurável: ponto médio da faixa fixa.
     const band = FIXED_BAND_CENTS[input.grade];
     baseCents = Math.round((band.min + band.max) / 2);
@@ -187,13 +197,13 @@ export function calculateFine(input: FineInput): FineBreakdown {
   );
 
   // Teto de 2% do faturamento (LGPD, art. 52, II). Sem faturamento apurável
-  // (null, zero ou negativo), o teto é o limite absoluto de R$ 50 milhões:
-  // usar o faturamento cru aqui dava teto zero ou NEGATIVO (multa final
-  // negativa) para faturamento <= 0. Achado do teste adversário (A21).
-  const revenueCapCents =
-    input.annualRevenueCents === null || input.annualRevenueCents <= 0
-      ? FINE_CAP_CENTS
-      : Math.floor((input.annualRevenueCents * FINE_MAX_PERCENT_BPS) / 10_000);
+  // (null, zero, negativo ou não-finito), o teto é o limite absoluto de
+  // R$ 50 milhões: usar o faturamento cru aqui dava teto zero ou NEGATIVO
+  // (multa final negativa) para faturamento <= 0. Achado do teste
+  // adversário (A21).
+  const revenueCapCents = hasRevenue
+    ? Math.floor((input.annualRevenueCents * FINE_MAX_PERCENT_BPS) / 10_000)
+    : FINE_CAP_CENTS;
   const capCents = Math.min(revenueCapCents, FINE_CAP_CENTS);
   const floorCents = input.economicAdvantageCents ? input.economicAdvantageCents * 2 : 0;
   if (floorCents > 0) {

@@ -184,3 +184,8 @@ ressalva documentada abaixo; o restante passa sem ressalva.
   22` (flutuante) enquanto o `engines` exige `>=24.22.3` e o CI usa
   24.22.3 — pinado para `24.22.3` nesta passada.
 - **A32 (baseline v2.7, 10/12/2026):** mínimos subiram para ≥ 24.24.0 (release de segurança de 09/dez/2026, 17 CVEs); `engines`, CI e `pages.yml` atualizados para `24.24.0` nesta passada.
+
+## Canary token (A49) — plantado 11/12/2026
+
+- **URL:** https://canarytokens.com/feedback/stuff/94ob3nqdeps9tfo84ry7iyqn9/contact.php — alerta para victorduarterabelo@gmail.com. Tipo URL (nunca credencial): se a URL for acessada, um alerta vai para o e-mail de monitoramento.
+- **Nunca canary do tipo credencial:** tripularia o A1 (Gitleaks) e enfraqueceria a detecção de segredos reais.

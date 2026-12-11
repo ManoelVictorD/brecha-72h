@@ -63,6 +63,19 @@ describe('valor-base e tetos (LGPD, art. 52, II)', () => {
     expect(result.finalCents).toBe(1_125_000);
   });
 
+  it('faturamento NaN/Infinity vira Apêndice II (não NaN no total) — A21 11/12/2026', () => {
+    for (const revenue of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+      const result = calculateFine({
+        annualRevenueCents: revenue,
+        grade: 'media',
+        damageDegree: 1,
+      });
+      expect(Number.isFinite(result.finalCents)).toBe(true);
+      // Ponto médio da faixa fixa média do Apêndice II: (300.000 + 700.000) / 2.
+      expect(result.finalCents).toBe(500_000);
+    }
+  });
+
   it('piso é o dobro da vantagem econômica auferida', () => {
     // Base pequena, vantagem grande: o piso empurra o valor para cima
     // (teto de 2% do faturamento não limita aqui: R$ 100 mi → teto R$ 2 mi).

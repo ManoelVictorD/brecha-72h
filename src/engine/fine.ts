@@ -164,10 +164,11 @@ export function calculateFine(input: FineInput): FineBreakdown {
   // propagava até finalCents. Sem faturamento apurável vai para o
   // Apêndice II (faixas fixas), como null/zero/negativo. Em produção o
   // valor vem de cenário validado por Zod (finito); isto é robustez A10.
+  // Variável local para o TS estreitar o tipo (number, não null) nos ramos
+  // que usam o faturamento — correção 11/12/2026 (TS18047 no build).
+  const revenueCents = input.annualRevenueCents;
   const hasRevenue =
-    input.annualRevenueCents !== null &&
-    Number.isFinite(input.annualRevenueCents) &&
-    input.annualRevenueCents > 0;
+    revenueCents !== null && Number.isFinite(revenueCents) && revenueCents > 0;
 
   let baseCents: number;
   if (!hasRevenue) {
@@ -179,7 +180,7 @@ export function calculateFine(input: FineInput): FineBreakdown {
         `para infração ${gradeLabel} (Res. CD/ANPD nº 4/2023).`,
     );
   } else {
-    baseCents = Math.floor((input.annualRevenueCents * rateBps) / 10_000);
+    baseCents = Math.floor((revenueCents * rateBps) / 10_000);
     steps.push(
       `Valor-base = ${formatRate(rateBps)} × faturamento (sem tributos) — ` +
         `infração ${gradeLabel}, grau do dano ${input.damageDegree}/3 ` +
@@ -202,7 +203,7 @@ export function calculateFine(input: FineInput): FineBreakdown {
   // (multa final negativa) para faturamento <= 0. Achado do teste
   // adversário (A21).
   const revenueCapCents = hasRevenue
-    ? Math.floor((input.annualRevenueCents * FINE_MAX_PERCENT_BPS) / 10_000)
+    ? Math.floor((revenueCents * FINE_MAX_PERCENT_BPS) / 10_000)
     : FINE_CAP_CENTS;
   const capCents = Math.min(revenueCapCents, FINE_CAP_CENTS);
   const floorCents = input.economicAdvantageCents ? input.economicAdvantageCents * 2 : 0;

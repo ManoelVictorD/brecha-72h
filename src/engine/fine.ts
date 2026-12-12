@@ -127,7 +127,8 @@ export interface FineBreakdown {
 
 /** Alíquota (em pontos-base) interpolada na faixa do grau pelo grau do dano. */
 export function rateBpsFor(grade: Grade, damageDegree: DamageDegree): number {
-  const band = RATE_BANDS_BPS[grade] ?? RATE_BANDS_BPS.grave;
+  const band = RATE_BANDS_BPS[grade];
+  if (!band) throw new TypeError(`Grau de infração inválido: ${String(grade)}`);
   const degree = Number.isFinite(damageDegree)
     ? Math.max(0, Math.min(3, damageDegree))
     : 0;
@@ -176,8 +177,8 @@ export function calculateFine(input: FineInput): FineBreakdown {
   // Variável local para o TS estreitar o tipo (number, não null) nos ramos
   // que usam o faturamento — correção 11/12/2026 (TS18047 no build).
   const revenueCents =
-    input.annualRevenueCents === null
-      ? null
+    input.annualRevenueCents === null || !Number.isFinite(input.annualRevenueCents)
+      ? input.annualRevenueCents
       : Math.min(input.annualRevenueCents, Number.MAX_SAFE_INTEGER);
   const hasRevenue =
     revenueCents !== null && Number.isFinite(revenueCents) && revenueCents > 0;

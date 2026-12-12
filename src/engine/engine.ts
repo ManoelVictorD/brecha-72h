@@ -47,7 +47,12 @@ export function createGame(scenario: Scenario): GameState {
 }
 
 function clamp0to100(value: number): number {
+  if (!Number.isFinite(value)) return 0;
   return Math.max(0, Math.min(100, value));
+}
+
+function finiteOr(value: number, fallback: number): number {
+  return Number.isFinite(value) ? value : fallback;
 }
 
 function snapshot(state: GameState): GameStateSnapshot {
@@ -91,11 +96,21 @@ function evaluateEnd(scenario: Scenario, state: GameState): void {
   if (state.evidence < win.minEvidence) {
     failures.push(`evidência preservada em ${state.evidence}% (mínimo ${win.minEvidence}%)`);
   }
+  // Comunicação DEPOIS da hora 72 não é "no prazo" (auditoria 12/12):
+  // registrar a hora real e reprovar o atraso, nunca vencer com ela.
   if (win.requireAnpd && state.anpdNotifiedAtHour === null) {
     failures.push('a ANPD nunca foi comunicada (LGPD, art. 48)');
+  } else if (win.requireAnpd && (state.anpdNotifiedAtHour as number) > ANPD_DEADLINE_HOURS) {
+    failures.push(
+      `a ANPD só foi comunicada na hora ${state.anpdNotifiedAtHour} — depois do prazo de 72h (LGPD, art. 48)`,
+    );
   }
   if (win.requireHolders && state.holdersNotifiedAtHour === null) {
     failures.push('os titulares afetados nunca foram comunicados (LGPD, art. 48)');
+  } else if (win.requireHolders && (state.holdersNotifiedAtHour as number) > ANPD_DEADLINE_HOURS) {
+    failures.push(
+      `os titulares só foram comunicados na hora ${state.holdersNotifiedAtHour} — depois do prazo de 72h (LGPD, art. 48)`,
+    );
   }
   if (state.reputation < win.minReputation) {
     failures.push(`reputação em ${state.reputation}% (mínimo ${win.minReputation}%)`);
@@ -123,11 +138,28 @@ export function applyDecision(
   }
   const event = currentEvent(scenario, state);
   if (!event) throw new Error('Não há evento atual.');
+  // Carta canônica do evento (auditoria 12/12): efeitos/custo/notify vêm
+  // do cenário, nunca do objeto recebido — carta forjada com id válido e
+  // efeitos +100 não vence mais nada.
+  const canonical = event.cards.find((c) => c.id === card.id);
+  if (!canonical) {
+    if (!cardIsAvailable(state, card)) {
+      throw new Error(`A carta "${card.title}" não está disponível neste estado.`);
+    }
+    throw new Error(`A carta "${card.title}" não pertence ao evento atual.`);
+  }
+  card = canonical;
   if (!cardIsAvailable(state, card)) {
     throw new Error(`A carta "${card.title}" não está disponível neste estado.`);
   }
-  if (!event.cards.some((c) => c.id === card.id)) {
-    throw new Error(`A carta "${card.title}" não pertence ao evento atual.`);
+  if (
+    !Number.isFinite(card.costHours) ||
+    !Number.isFinite(card.effects.containment ?? 0) ||
+    !Number.isFinite(card.effects.evidence ?? 0) ||
+    !Number.isFinite(card.effects.reputation ?? 0) ||
+    !Number.isFinite(state.hoursRemaining)
+  ) {
+    throw new Error('Carta ou estado com valores inválidos (NaN/Infinity).');
   }
 
   const next: GameState = {
@@ -217,7 +249,9 @@ export function estimateFineCents(state: GameState, scenario: Scenario): number 
     // jurídica com evidência completa).
     cooperation:
       state.mitigating.includes('cooperation') ||
-      (state.anpdNotifiedAtHour !== null && state.anpdNotifiedAtHour <= 24),
+      (state.anpdNotifiedAtHour !== null &&
+        state.anpdNotifiedAtHour >= 0 &&
+        state.anpdNotifiedAtHour <= 24),
     // Dano revertido/mitigado antes da decisão: titulares avisados a tempo e
     // incidente contido (atenuante de 20%).
     damageReversedBeforeDecision:
@@ -242,16 +276,16 @@ export function estimateFineCents(state: GameState, scenario: Scenario): number 
 
 /** Pontuação final (0–1000). */
 export function computeScore(state: GameState, _scenario: Scenario): number {
-  const timePoints = Math.round((state.hoursRemaining / TOTAL_HOURS) * 250);
-  const containmentPoints = Math.round((state.containment / 100) * 250);
-  const evidencePoints = Math.round((state.evidence / 100) * 200);
-  const reputationPoints = Math.round((state.reputation / 100) * 100);
+  const timePoints = Math.round((finiteOr(state.hoursRemaining, 0) / TOTAL_HOURS) * 250);
+  const containmentPoints = Math.round((clamp0to100(state.containment) / 100) * 250);
+  const evidencePoints = Math.round((clamp0to100(state.evidence) / 100) * 200);
+  const reputationPoints = Math.round((clamp0to100(state.reputation) / 100) * 100);
   let commPoints = 0;
-  if (state.anpdNotifiedAtHour !== null) {
-    // Comunicar em até 24h (pronta resposta) vale mais que no limite do prazo.
+  // Comunicação após 72h não pontua como comunicação no prazo.
+  if (state.anpdNotifiedAtHour !== null && state.anpdNotifiedAtHour >= 0 && state.anpdNotifiedAtHour <= ANPD_DEADLINE_HOURS) {
     commPoints += state.anpdNotifiedAtHour <= 24 ? 100 : 60;
   }
-  if (state.holdersNotifiedAtHour !== null) {
+  if (state.holdersNotifiedAtHour !== null && state.holdersNotifiedAtHour >= 0 && state.holdersNotifiedAtHour <= ANPD_DEADLINE_HOURS) {
     commPoints += state.holdersNotifiedAtHour <= 24 ? 100 : 60;
   }
   const total =

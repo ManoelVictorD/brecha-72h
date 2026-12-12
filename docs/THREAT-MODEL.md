@@ -189,3 +189,6 @@ ressalva documentada abaixo; o restante passa sem ressalva.
 
 - **URL:** https://canarytokens.com/feedback/stuff/94ob3nqdeps9tfo84ry7iyqn9/contact.php — alerta para victorduarterabelo@gmail.com. Tipo URL (nunca credencial): se a URL for acessada, um alerta vai para o e-mail de monitoramento.
 - **Nunca canary do tipo credencial:** tripularia o A1 (Gitleaks) e enfraqueceria a detecção de segredos reais.
+
+## Auditoria 12/12 (passadas 3/4)
+Comunicação depois da hora 72 registra a hora real, não vence e não pontua como no prazo. `applyDecision` usa a carta canônica do evento (carta forjada com id válido não injeta efeitos) e rejeita NaN. Multa sanitiza contagens/vantagem/faturamento. Cenário exige carta incondicional por evento (sem softlock). Recordes adulterados são sanitizados na carga (teto de 1000, sem `__proto__`) e salvar recorde é idempotente por partida.

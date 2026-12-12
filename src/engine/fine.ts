@@ -127,16 +127,25 @@ export interface FineBreakdown {
 
 /** Alíquota (em pontos-base) interpolada na faixa do grau pelo grau do dano. */
 export function rateBpsFor(grade: Grade, damageDegree: DamageDegree): number {
-  const band = RATE_BANDS_BPS[grade];
-  return Math.round(band.min + ((band.max - band.min) * damageDegree) / 3);
+  const band = RATE_BANDS_BPS[grade] ?? RATE_BANDS_BPS.grave;
+  const degree = Number.isFinite(damageDegree)
+    ? Math.max(0, Math.min(3, damageDegree))
+    : 0;
+  return Math.round(band.min + ((band.max - band.min) * degree) / 3);
+}
+
+/** Contagem de agravante: inteira, 0–100; NaN/negativo viram 0. */
+function saneCount(value: number | undefined): number {
+  if (value === undefined || !Number.isFinite(value)) return 0;
+  return Math.max(0, Math.min(100, Math.floor(value)));
 }
 
 /** Percentual total de agravantes, respeitando os tetos por tipo. */
 export function aggravatingPercent(input: AggravatingInput = {}): number {
-  const specific = Math.min((input.repeatSpecific ?? 0) * 10, 40);
-  const generic = Math.min((input.repeatGeneric ?? 0) * 5, 20);
-  const preventive = Math.min((input.preventiveMeasuresBreached ?? 0) * 20, 80);
-  const corrective = Math.min((input.correctiveMeasuresBreached ?? 0) * 30, 90);
+  const specific = Math.min(saneCount(input.repeatSpecific) * 10, 40);
+  const generic = Math.min(saneCount(input.repeatGeneric) * 5, 20);
+  const preventive = Math.min(saneCount(input.preventiveMeasuresBreached) * 20, 80);
+  const corrective = Math.min(saneCount(input.correctiveMeasuresBreached) * 30, 90);
   return specific + generic + preventive + corrective;
 }
 
@@ -166,7 +175,10 @@ export function calculateFine(input: FineInput): FineBreakdown {
   // valor vem de cenário validado por Zod (finito); isto é robustez A10.
   // Variável local para o TS estreitar o tipo (number, não null) nos ramos
   // que usam o faturamento — correção 11/12/2026 (TS18047 no build).
-  const revenueCents = input.annualRevenueCents;
+  const revenueCents =
+    input.annualRevenueCents === null
+      ? null
+      : Math.min(input.annualRevenueCents, Number.MAX_SAFE_INTEGER);
   const hasRevenue =
     revenueCents !== null && Number.isFinite(revenueCents) && revenueCents > 0;
 
@@ -206,7 +218,11 @@ export function calculateFine(input: FineInput): FineBreakdown {
     ? Math.floor((revenueCents * FINE_MAX_PERCENT_BPS) / 10_000)
     : FINE_CAP_CENTS;
   const capCents = Math.min(revenueCapCents, FINE_CAP_CENTS);
-  const floorCents = input.economicAdvantageCents ? input.economicAdvantageCents * 2 : 0;
+  const advantage = input.economicAdvantageCents;
+  const floorCents =
+    advantage !== undefined && Number.isFinite(advantage) && advantage > 0
+      ? Math.min(advantage * 2, FINE_CAP_CENTS)
+      : 0;
   if (floorCents > 0) {
     steps.push(
       `Piso legal: o valor não pode ser inferior ao dobro da vantagem econômica ` +
@@ -249,7 +265,8 @@ function formatRate(rateBps: number): string {
 
 /** Formata centavos como BRL (R$ 1.234,56). */
 export function formatBRL(cents: number): string {
-  return (cents / 100).toLocaleString('pt-BR', {
+  const safe = Number.isFinite(cents) ? cents : 0;
+  return (safe / 100).toLocaleString('pt-BR', {
     style: 'currency',
     currency: 'BRL',
   });

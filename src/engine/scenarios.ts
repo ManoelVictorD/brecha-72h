@@ -65,7 +65,7 @@ export const scenarioSchema = z
     subtitle: z.string().min(1).max(200),
     context: z.string().min(1).max(1200),
     companyName: z.string().min(1).max(120),
-    annualRevenueCents: z.number().int().positive(),
+    annualRevenueCents: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
     grade: z.enum(['leve', 'media', 'grave']),
     damageDegree: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
     hasGovernanceProgram: z.boolean(),
@@ -102,6 +102,16 @@ export const scenarioSchema = z
           });
         }
         cardIds.add(card.id);
+      }
+    }
+    // Softlock: todo evento precisa de ao menos uma carta incondicional —
+    // evento só com cartas condicionais a flag inalcançável trava a partida.
+    for (const event of scenario.events) {
+      if (!event.cards.some((c) => c.condition === undefined)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: `Evento ${event.id} sem carta incondicional (risco de softlock).`,
+        });
       }
     }
     // Custo total mínimo do caminho mais barato não pode estourar 72h.

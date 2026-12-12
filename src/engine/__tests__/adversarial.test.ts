@@ -381,3 +381,70 @@ describe('recordes locais — localStorage adulterado não quebra nem vira NaN',
     expect(report.scenarioId).toBe('ransomware');
   });
 });
+
+describe('auditoria 12/12 — prazo, carta forjada e NaN', () => {
+  it('comunicação depois da hora 72 não vence nem pontua como no prazo', () => {
+    const scenario = scenarioWithCard({ id: 'notifica-tarde', costHours: 72, notifyAnpd: true, notifyHolders: true });
+    scenario.win = { minContainment: 0, minEvidence: 0, requireAnpd: true, requireHolders: true, minReputation: 0 };
+    // Começa na hora 2 (70h restantes) e a carta custa 72h: comunica na hora 74.
+    scenario.events = [scenario.events[0]!];
+    let state = createGame(scenario);
+    state = { ...state, hoursRemaining: 70 };
+    state = applyDecision(state, scenario, scenario.events[0]!.cards[0]!);
+    expect(state.anpdNotifiedAtHour).toBe(74);
+    expect(state.status).toBe('lost');
+    expect(state.loseReason).toMatch(/depois do prazo de 72h/);
+    const noPrazo = { ...state, anpdNotifiedAtHour: 70, holdersNotifiedAtHour: 70 };
+    expect(computeScore(state, scenario)).toBeLessThan(computeScore(noPrazo, scenario));
+  });
+
+  it('carta forjada com id válido usa os efeitos canônicos do cenário', () => {
+    const scenario = scenarioWithCard({ id: 'carta-real', costHours: 5, effects: { containment: 10 } });
+    const forged = {
+      ...scenario.events[0]!.cards[0]!,
+      costHours: 1,
+      effects: { containment: 100, evidence: 100, reputation: 100 },
+      notifyAnpd: true,
+    } as Card;
+    const next = applyDecision(createGame(scenario), scenario, forged);
+    expect(next.hoursRemaining).toBe(67);
+    expect(next.containment).toBe(20);
+    expect(next.anpdNotifiedAtHour).toBeNull();
+  });
+
+  it('NaN em custo/efeitos é rejeitado; multa com NaN não propaga', () => {
+    const scenario = scenarioWithCard({ id: 'nan', costHours: Number.NaN });
+    expect(() => applyDecision(createGame(scenario), scenario, scenario.events[0]!.cards[0]!)).toThrow(/inválidos/);
+    const fine = calculateFine({
+      annualRevenueCents: 1_000_000_00,
+      grade: 'grave',
+      damageDegree: 3,
+      aggravating: { repeatSpecific: Number.NaN, preventiveMeasuresBreached: -5 },
+      economicAdvantageCents: Number.NaN,
+    });
+    expect(Number.isFinite(fine.finalCents)).toBe(true);
+    expect(fine.aggravatingPercent).toBe(0);
+    expect(fine.floorCents).toBe(0);
+  });
+
+  it('cenário sem carta incondicional é rejeitado (softlock)', () => {
+    const raw = JSON.parse(JSON.stringify(ransomwareRaw)) as {
+      events: { cards: { condition?: unknown }[] }[];
+    };
+    for (const card of raw.events[0]!.cards) card.condition = { flag: 'nunca-marcada' };
+    expect(validateScenario(raw).join(' ')).toMatch(/incondicional/);
+  });
+
+  it('recordes adulterados (null/string/__proto__) não quebram', () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => store.set(k, v),
+    });
+    store.set('brecha72h:records', JSON.stringify({ x: null, y: 'lixo', ransomware: { bestScore: 99999, wins: 1, plays: 2 } }));
+    const records = loadRecords();
+    expect(records['x']).toBeUndefined();
+    expect(records['ransomware']!.bestScore).toBe(1000);
+    vi.unstubAllGlobals();
+  });
+});

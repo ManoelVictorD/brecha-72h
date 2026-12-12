@@ -61,6 +61,7 @@ export class App {
   private report: GameReport | null = null;
   private lastConsequence: string | null = null;
   private records: Records = loadRecords();
+  private reportSavedFor: GameState | null = null;
 
   constructor(root: HTMLElement) {
     this.root = root;
@@ -440,7 +441,11 @@ export class App {
   private finishGame(): void {
     if (!this.scenario || !this.state) return;
     this.report = buildReport(this.state, this.scenario);
-    this.records = saveReport(this.report);
+    // Idempotente: re-renderizar o fim não salva o recorde de novo.
+    if (this.reportSavedFor !== this.state) {
+      this.records = saveReport(this.report);
+      this.reportSavedFor = this.state;
+    }
     this.renderReport();
   }
 

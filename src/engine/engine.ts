@@ -194,12 +194,16 @@ export function applyDecision(
     if (!next.mitigating.includes(key)) next.mitigating.push(key);
   }
 
+  // Hora de comunicação clampada em >= 0 (auditoria 13/12): custo negativo
+  // de cenário fabricado à mão não registra notificação na hora -100.
+  // Acima de 72 a hora real fica registrada e evaluateEnd reprova o atraso.
+  const notifiedAtHour = Math.max(0, hourUsed + card.costHours);
   if (card.notifyAnpd && next.anpdNotifiedAtHour === null) {
-    next.anpdNotifiedAtHour = hourUsed + card.costHours;
+    next.anpdNotifiedAtHour = notifiedAtHour;
     if (!next.flags.includes('anpd-comunicada')) next.flags.push('anpd-comunicada');
   }
   if (card.notifyHolders && next.holdersNotifiedAtHour === null) {
-    next.holdersNotifiedAtHour = hourUsed + card.costHours;
+    next.holdersNotifiedAtHour = notifiedAtHour;
     if (!next.flags.includes('titulares-avisados')) {
       next.flags.push('titulares-avisados');
     }

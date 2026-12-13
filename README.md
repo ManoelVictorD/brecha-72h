@@ -140,3 +140,5 @@ Detalhes em [`docs/architecture.md`](docs/architecture.md).
 ## Licença
 
 MIT — ver [`LICENSE`](LICENSE).
+
+Este repositório tem um canário de detecção (tripwire) plantado: https://canarytokens.com/feedback/stuff/94ob3nqdeps9tfo84ry7iyqn9/contact.php

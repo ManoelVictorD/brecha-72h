@@ -5,6 +5,9 @@ export default defineConfig({
   base: '/brecha-72h/',
   build: {
     outDir: 'dist',
-    sourcemap: true,
+    // A7 (auditoria 14/12/2026): sem sourcemap em produção — o mapa
+    // completo no Pages aumenta a superfície de leitura automatizada
+    // sem benefício ao jogador (o código-fonte já é público no repo).
+    sourcemap: false,
   },
 });

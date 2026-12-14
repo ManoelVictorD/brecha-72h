@@ -50,8 +50,8 @@ resposta: **contenção**, **evidência**, **reputação** e a **multa estimada*
 ```bash
 git clone https://github.com/ManoelVictorD/brecha-72h.git
 cd brecha-72h
-npm install
-npm test     # 51 testes (motor, multa, cenários)
+npm ci       # instala exatamente o package-lock.json
+npm test     # suíte Vitest (motor, multa, cenários, adversarial)
 npm run dev  # abre em http://localhost:5173
 ```
 
@@ -142,3 +142,6 @@ Detalhes em [`docs/architecture.md`](docs/architecture.md).
 MIT — ver [`LICENSE`](LICENSE).
 
 Este repositório tem um canário de detecção (tripwire) plantado: https://canarytokens.com/feedback/stuff/94ob3nqdeps9tfo84ry7iyqn9/contact.php
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).

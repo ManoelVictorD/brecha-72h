@@ -59,6 +59,7 @@ function playCards(scenario: Scenario, cardIds: string[]) {
 function syntheticScenario(): Scenario {
   return {
     id: 'sintetico',
+    atualizado_em: '2026-12-16',
     title: 'Sintético',
     subtitle: 'Teste',
     context: 'Cenário de teste.',

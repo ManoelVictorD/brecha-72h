@@ -84,6 +84,8 @@ export interface WinCriteria {
 }
 
 export interface Scenario {
+  /** Frescor: revisao do conteudo legal (onda 6); teste falha apos 180 dias. */
+  atualizado_em: string;
   id: string;
   title: string;
   subtitle: string;

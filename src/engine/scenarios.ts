@@ -61,6 +61,7 @@ const eventSchema = z
 export const scenarioSchema = z
   .object({
     id: z.string().min(1),
+    atualizado_em: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     title: z.string().min(1).max(120),
     subtitle: z.string().min(1).max(200),
     context: z.string().min(1).max(1200),

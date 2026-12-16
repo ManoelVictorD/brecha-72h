@@ -56,6 +56,7 @@ function scenarioWithCard(card: Partial<Card> & { id: string }): Scenario {
   };
   return {
     id: 'sintetico-hostil',
+    atualizado_em: '2026-12-16',
     title: 'Sintético hostil',
     subtitle: 'Teste',
     context: 'Cenário de teste.',

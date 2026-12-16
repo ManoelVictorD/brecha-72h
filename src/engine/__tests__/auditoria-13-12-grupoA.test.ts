@@ -13,7 +13,7 @@ function scenarioWithCard(card: Partial<Card> & { id: string }): Scenario {
     quality: 'neutra', qualityReason: 'Teste.', ...card,
   } as Card;
   return {
-    id: 'sintetico-13-12', title: 'Sintético', subtitle: 'Teste',
+    id: 'sintetico-13-12', atualizado_em: '2026-12-16', title: 'Sintético', subtitle: 'Teste',
     context: 'Teste.', companyName: 'Teste S.A.',
     annualRevenueCents: 1_000_000_00, grade: 'media', damageDegree: 1,
     hasGovernanceProgram: false,

@@ -762,3 +762,10 @@ p {
     transition: none;
   }
 }
+
+/* Personalidade onda 3 (16/12/2026): contagem regressiva — direção própria, fora do esqueleto repetido. */
+body{background-image:repeating-linear-gradient(45deg,#b91c1c10 0 10px,transparent 10px 20px)}
+h1,h2{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:4px}
+button,.botao{border-radius:4px}
+header{border-bottom:4px solid #b91c1c}

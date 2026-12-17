@@ -311,3 +311,10 @@ jobs:
         env:
           CHROME_PATH: /usr/bin/google-chrome
         run: node scripts/qa-visual.mjs
+      - name: Artefato QA visual (screenshots reais do runner)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-visual-actual
+          path: qa-visual-actual/
+          retention-days: 14

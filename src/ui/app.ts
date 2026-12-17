@@ -153,9 +153,9 @@ export class App {
     section.append(el('h2', 'section-title', 'Seus recordes'));
     const entries = Object.entries(this.records).filter(([, r]) => r.plays > 0);
     if (entries.length === 0) {
-      section.append(
-        el('p', 'muted', 'Nenhuma partida registrada ainda. Jogue um cenário para registrar seu recorde.'),
-      );
+      const vazio = el('p', 'muted', 'Nenhuma partida registrada ainda. Jogue um cenário para registrar seu recorde.');
+      vazio.dataset.estado = 'vazio';
+      section.append(vazio);
       return section;
     }
     const list = el('ul', 'records-list');
@@ -275,6 +275,14 @@ export class App {
         waiveAppeal: boxes['waive']?.checked,
       });
       result.replaceChildren();
+      if (revenueCents === null) {
+        const erro = el('p', 'fine-error', 'Erro: informe o faturamento anual (maior que zero) para calcular a estimativa. Corrija o campo e tente de novo.');
+        erro.dataset.estado = 'erro';
+        erro.setAttribute('role', 'alert');
+        result.append(erro);
+        revenueInput.focus();
+        return;
+      }
       const headline = el('p', 'fine-total', `Multa estimada: ${formatBRL(calc.finalCents)}`);
       result.append(headline);
       const details = el('ul', 'fine-steps');

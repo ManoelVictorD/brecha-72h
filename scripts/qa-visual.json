@@ -1,0 +1,28 @@
+{
+  "dir": "dist",
+  "base": "/brecha-72h/",
+  "toolsDir": ".",
+  "entry": "index.html",
+  "baselineDir": "tests/visual-baselines",
+  "maxDiffRatio": 0.045,
+  "settleMs": 900,
+  "esperarTexto": "Escolha o incidente",
+  "estados": {
+    "bloquear": [
+      "assets/[^/]+\\.js"
+    ],
+    "vazio": {
+      "acoes": [],
+      "esperarTexto": "Nenhuma partida registrada ainda"
+    },
+    "erro": {
+      "acoes": [
+        {
+          "clicar": "text=Calcular estimativa"
+        }
+      ],
+      "esperarTexto": "Erro: informe o faturamento anual"
+    }
+  },
+  "nota": "fechamento 17/12/2026: baselines 1440/768/390 conferidas visualmente; teto diff 4,5% cross-env registrado; axe critical/serious e console-zero reprovam"
+}

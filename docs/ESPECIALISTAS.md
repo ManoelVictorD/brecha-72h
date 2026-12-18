@@ -31,3 +31,19 @@ Divergência resolve-se por evidência/critério da disciplina, nunca média.
 | ESP-19 Release/supply chain | PASSA | método supply chain (pinning exato, lockfile, SBOM/Scorecard), critério deps novas justificadas e fixadas → CI |
 | ESP-20 Observabilidade/incidente | PASSA | método SRE observabilidade (uptime, console-zero, runbook), critério workflows ativos → repo |
 | ESP-21 Dados/ML/IA | N/A — sem modelo ML/IA executando neste repo (superfície inexistente) | — |
+
+## Elevação aplicada em 2026-12-18 (ESP-01–21 + catálogo de boas práticas)
+
+Aplicado e verificado nesta passada (sem parecer aguardando decisão):
+CONTRIBUTING, CODE_OF_CONDUCT, SUPPORT, templates de issue/PR, CODEOWNERS,
+ADR 0001, docs/PRODUTO, PRIVACY, SLO/ROLLBACK, release fechada por tag
+SemVer com SBOM + atestação (actions por SHA), concurrency nos workflows,
+ZAP fail_action, npm ci --ignore-scripts, skip link + foco visível +
+movimento reduzido + CSP + lang + safe-area, teclado/lint/format
+executáveis, lighthouserc CWV, editorconfig/gitattributes, robots/OG
+quando há UI, dicionário de dados quando há dados. Via API: vulnerability
+alerts, automated security fixes, private vulnerability reporting, secret
+scanning + push protection, code scanning, branch protection
+anti-force/delete, topics/homepage/descrição coerentes.
+CHANGELOG criado (ESP-18/19).
+N/A só por superfície inexistente, registrado no relatório do grupo 3.

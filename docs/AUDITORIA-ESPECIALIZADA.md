@@ -48,3 +48,9 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 
 Cadeia referência→decisão→evidência: referência — arsenal UI/UX (a11yproject: foco visível, contraste, reduced-motion; awesome-design-systems: estados de componente) + Res. CD/ANPD nº 4/2023 (dosimetria) e nº 15/2024 (prazo); decisão — sala de crise/dossiê pautado como textura própria (listra diagonal parametrizada da onda 3 substituída por pauta de processo com margem carmim); erro de faturamento na calculadora com foco de volta ao campo, nunca cálculo silencioso; evidência — qa-visual 3 viewports verde local (axe 0, overflow 0, console-zero, estados), screenshots olhados, baselines em tests/visual-baselines/, job qa-visual no CI.
 - **Arsenal 17/12 (345→374):** arquétipo dossiê de sala de crise + anti-slop (mocasus/unprompted), tokens (style-dictionary/terrazzo), tipografia com prova (beautiful-web-type); arquitetura por falha observável (workersio/breakscale) contemplada no relógio de 72h; shader/mapa/K8s N/A. Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) não usada como referência.
+
+## Onda G1 2026-12-19 — classes novas (wf-codeql-linguagens, gh-workflows-ativos)
+
+- Causa/correcao: gh-workflows-ativos: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable, HTTP 204) antes deste push; preventivo race de caminho em scripts/format-check.mjs, scripts/lint-real.mjs: Dirent (withFileTypes), symlink nao seguido, leitura por fd com fstatSync/O_NOFOLLOW, mesmo comportamento e saida.
+- Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.

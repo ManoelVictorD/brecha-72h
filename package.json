@@ -1,6 +1,7 @@
 {
   "description": "Treine resposta a incidente com o relógio legal da LGPD — 72 horas, ANPD, titulares, preservação de evidência. Jogo em pt-BR.",
   "devDependencies": {
+    "@types/node": "^24.19.4",
     "@typescript-eslint/eslint-plugin": "8.74.0",
     "@typescript-eslint/parser": "8.74.0",
     "@vitest/coverage-v8": "5.1.2",

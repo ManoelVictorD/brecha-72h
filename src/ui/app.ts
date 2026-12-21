@@ -21,7 +21,10 @@ import type {
   Scenario,
 } from '../engine/types';
 import { drawClock, drawTimeline } from '../render/clock';
-import { loadRecords, saveReport, type Records } from './records';
+import {
+  aplicarReport, clearRecords, exportRecords, loadRecords, persistRecords,
+  type Records,
+} from './records';
 import bucketRaw from '../data/scenarios/bucket.json';
 import exFuncionarioRaw from '../data/scenarios/ex-funcionario.json';
 import ransomwareRaw from '../data/scenarios/ransomware.json';
@@ -60,7 +63,7 @@ export class App {
   private state: GameState | null = null;
   private report: GameReport | null = null;
   private lastConsequence: string | null = null;
-  private records: Records = loadRecords();
+  private records: Records = {};
   private reportSavedFor: GameState | null = null;
 
   constructor(root: HTMLElement) {
@@ -69,6 +72,12 @@ export class App {
 
   start(): void {
     this.renderHome();
+    // Recordes cifrados carregam de forma assíncrona; se a pessoa ainda
+    // estiver na tela inicial, ela é redesenhada já com os recordes.
+    void loadRecords().then((records) => {
+      this.records = records;
+      if (!this.scenario && !this.report) this.renderHome();
+    });
   }
 
   // ---------- Tela inicial ----------
@@ -173,6 +182,31 @@ export class App {
       list.append(item);
     }
     section.append(list);
+    const actions = el('div', 'report-actions');
+    const exportButton = el('button', 'btn btn-small btn-ghost', 'Exportar recordes');
+    exportButton.addEventListener('click', () => {
+      const blob = new globalThis.Blob([exportRecords(this.records)], { type: 'application/json' });
+      const link = el('a');
+      link.href = globalThis.URL.createObjectURL(blob);
+      link.download = 'brecha-72h-recordes.json';
+      link.click();
+      globalThis.URL.revokeObjectURL(link.href);
+    });
+    const clearButton = el('button', 'btn btn-small btn-ghost', 'Apagar recordes deste aparelho');
+    let confirmando = false;
+    clearButton.addEventListener('click', () => {
+      if (!confirmando) {
+        confirmando = true;
+        clearButton.textContent = 'Confirmar apagar recordes deste aparelho';
+        return;
+      }
+      void clearRecords().then(() => {
+        this.records = {};
+        this.renderHome();
+      });
+    });
+    actions.append(exportButton, clearButton);
+    section.append(actions);
     return section;
   }
 
@@ -451,7 +485,8 @@ export class App {
     this.report = buildReport(this.state, this.scenario);
     // Idempotente: re-renderizar o fim não salva o recorde de novo.
     if (this.reportSavedFor !== this.state) {
-      this.records = saveReport(this.report);
+      this.records = aplicarReport(this.records, this.report);
+      void persistRecords(this.records);
       this.reportSavedFor = this.state;
     }
     this.renderReport();

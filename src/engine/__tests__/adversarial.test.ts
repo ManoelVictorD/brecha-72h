@@ -9,7 +9,7 @@
  *
  * Duas correções nasceram destes vetores (regra 23 — corrigir na mesma
  * passada): o relógio agora é travado em 0..72h mesmo com carta de custo
- * negativo construída à mão (vetor 2), e `loadRecords`/`saveReport`
+ * negativo construída à mão (vetor 2), e `loadRecords`/`aplicarReport`
  * rejeitam localStorage adulterado (vetores 16–17).
  */
 import { describe, expect, it, vi } from 'vitest';
@@ -24,7 +24,7 @@ import {
 } from '../engine';
 import { calculateFine, FINE_CAP_CENTS } from '../fine';
 import { parseScenario, validateScenario } from '../scenarios';
-import { loadRecords, saveReport } from '../../ui/records';
+import { aplicarReport, loadRecords, sanitizeRecords } from '../../ui/records';
 import ransomwareRaw from '../../data/scenarios/ransomware.json';
 import type { Card, GameReport, Scenario } from '../types';
 
@@ -336,17 +336,17 @@ describe('recordes locais — localStorage adulterado não quebra nem vira NaN',
     };
   }
 
-  it('JSON corrompido, nulo e array devolvem recordes vazios', () => {
+  it('JSON corrompido, nulo e array devolvem recordes vazios', async () => {
     stubStorage({ 'brecha72h:records': '{não-json' });
-    expect(loadRecords()).toEqual({});
+    expect(await loadRecords()).toEqual({});
     stubStorage({ 'brecha72h:records': 'null' });
-    expect(loadRecords()).toEqual({});
+    expect(await loadRecords()).toEqual({});
     stubStorage({ 'brecha72h:records': '"só-texto"' });
-    expect(loadRecords()).toEqual({});
+    expect(await loadRecords()).toEqual({});
     stubStorage({ 'brecha72h:records': '[]' });
-    expect(loadRecords()).toEqual({});
+    expect(await loadRecords()).toEqual({});
     stubStorage({ 'brecha72h:records': '42' });
-    expect(loadRecords()).toEqual({});
+    expect(await loadRecords()).toEqual({});
   });
 
   it('recorde adulterado (texto no placar, negativo) é saneado ao salvar', () => {
@@ -355,13 +355,9 @@ describe('recordes locais — localStorage adulterado não quebra nem vira NaN',
         ransomware: { bestScore: '999999', wins: -5, plays: 1.5 },
       }),
     });
-    const records = saveReport(fakeReport(100, 'won'));
+    const records = aplicarReport(
+      sanitizeRecords(JSON.parse(store.get('brecha72h:records')!)), fakeReport(100, 'won'));
     expect(records['ransomware']).toEqual({ bestScore: 100, wins: 1, plays: 2 });
-    expect(JSON.parse(store.get('brecha72h:records')!)['ransomware']).toEqual({
-      bestScore: 100,
-      wins: 1,
-      plays: 2,
-    });
   });
 
   it('recorde válido sobrevive: melhor placar é preservado', () => {
@@ -370,7 +366,8 @@ describe('recordes locais — localStorage adulterado não quebra nem vira NaN',
         ransomware: { bestScore: 800, wins: 2, plays: 3 },
       }),
     });
-    const records = saveReport(fakeReport(100, 'lost'));
+    const records = aplicarReport(
+      { ransomware: { bestScore: 800, wins: 2, plays: 3 } }, fakeReport(100, 'lost'));
     expect(records['ransomware']).toEqual({ bestScore: 800, wins: 2, plays: 4 });
   });
 
@@ -436,14 +433,14 @@ describe('auditoria 12/12 — prazo, carta forjada e NaN', () => {
     expect(validateScenario(raw).join(' ')).toMatch(/incondicional/);
   });
 
-  it('recordes adulterados (null/string/__proto__) não quebram', () => {
+  it('recordes adulterados (null/string/__proto__) não quebram', async () => {
     const store = new Map<string, string>();
     vi.stubGlobal('localStorage', {
       getItem: (k: string) => store.get(k) ?? null,
       setItem: (k: string, v: string) => store.set(k, v),
     });
     store.set('brecha72h:records', JSON.stringify({ x: null, y: 'lixo', ransomware: { bestScore: 99999, wins: 1, plays: 2 } }));
-    const records = loadRecords();
+    const records = await loadRecords();
     expect(records['x']).toBeUndefined();
     expect(records['ransomware']!.bestScore).toBe(1000);
     vi.unstubAllGlobals();

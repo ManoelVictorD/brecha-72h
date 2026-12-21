@@ -22,7 +22,7 @@ Divergência resolve-se por evidência/critério da disciplina, nunca média.
 | ESP-10 Cloud/DevOps/SRE | PASSA | método CI/CD custo zero, actions pinadas por SHA + actions.lock, critério CI verde no HEAD → workflows do repo |
 | ESP-11 Segurança ofensiva | PASSA | método abuse cases/adversarial (OWASP), critério suíte adversarial/fuzz verde → CI |
 | ESP-12 Segurança defensiva/AppSec | PASSA | método AppSec OWASP ASVS (SAST/DAST/SCA/secret-scan/canário A49), critério workflows de segurança verdes → CI do HEAD |
-| ESP-13 Privacidade/LGPD/governança IA | PASSA | método LGPD minimização/base legal (ANPD), critério nenhum dado pessoal novo coletado → THREAT-MODEL/README |
+| ESP-13 Privacidade/LGPD/governança IA | PASSA | método LGPD minimização/base legal (ANPD), nenhum dado pessoal novo coletado e recordes locais cifrados pelo cofre AES-GCM em `src/ui/cofre.ts` com migração do legado, exportar e apagar provados em `tests/cofre-records.test.ts` |
 | ESP-14 QA/testes | PASSA | método matriz 51 camadas + antecipatórios A109 (metamórfico/golden/combinatorial), critério suíte verde local e no CI |
 | ESP-15 Performance | PASSA | método performance budget medido (bytes/load, ratchet), critério dentro do teto → CI |
 | ESP-16 Acessibilidade | PASSA | método WCAG 2.1 AA (a11yproject/W3C), ferramenta axe-core, critério zero critical/serious nos 3 viewports → qa-visual + screenshots olhados 1440/768/390 |
@@ -53,3 +53,19 @@ N/A só por superfície inexistente, registrado no relatório do grupo 3.
 - Causa/correcao: gh-workflows-ativos: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable, HTTP 204) antes deste push; preventivo race de caminho em scripts/format-check.mjs, scripts/lint-real.mjs: Dirent (withFileTypes), symlink nao seguido, leitura por fd com fstatSync/O_NOFOLLOW, mesmo comportamento e saida.
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## Correção ESP-13 em 2026-12-21 (frente B, passada das 13:30)
+
+Veredito ESP-13 no HEAD deste commit: PASSA. A varredura semanal das
+06:45 apontou recordes locais por cenário persistido em claro no navegador a partir do
+HEAD anterior `ec1125446858595bc36fa257f664486199edbb49`. Correção aplicada nesta passada: cofre local
+WebCrypto em `src/ui/cofre.ts` (AES-GCM 256, chave gerada no aparelho, não
+extraível, guardada no IndexedDB, no padrão provado em agenda-simples
+e simples-hibrido), migração do dado legado em claro na primeira
+carga, fail-closed sem WebCrypto/IndexedDB (nada gravado em claro),
+exportar legível por ação da pessoa e apagar que remove o cifrado e a
+chave. Prova automatizada em `tests/cofre-records.test.ts`: cifra sem vazar texto claro,
+migração do legado, exportar, apagar com cópia antiga indecifrável e
+degradação sem gravar em claro. Interface e identidade visual sem
+mudança de desenho; só o botão de apagar dados do aparelho foi
+acrescentado onde faltava, nas classes já existentes.

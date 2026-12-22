@@ -14,7 +14,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
 | E2E/UI | evidência | navegador real no CI apenas para console silencioso (A39, scripts/console-check.mjs); jornada de jogo automatizada: GAP nomeado — dono Pôti, prazo 2026-12-21 |
 | Acessibilidade | evidência | axe-core 4.14.1 real (0 critical/serious) na suite/job CI — onda 6 |
-| Visual/regressão | evidência | snapshot estrutural visual-regression versionado + teste — onda 6 (screenshot pixel segue GAP) |
+| Visual/regressão | evidência | job qa-visual em .github/workflows/ci.yml (check QA visual 3 viewports (axe, visual-regression, console-zero, estados) success no HEAD conferido em 2026-12-22) roda scripts/qa-visual.mjs, que compara o screenshot por pixel com tests/visual-baselines/desktop.png, tablet.png e mobile.png, teto de diff de 4,5% em scripts/qa-visual.json; snapshot estrutural versionado segue como complemento |
 | Performance | evidência | performance budget em bytes com teto ratchet no CI — onda 6 |
 | Carga | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.ts rodando no CI: carga sustentada local com p95 e erro medidos sobre o artefato servido localmente |
 | Estresse | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.ts rodando no CI: estresse além da carga esperada sem erro 5xx sobre o artefato servido localmente |
@@ -47,7 +47,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-21; ver seção abaixo).
+GAPs abertos nesta data: 1, a jornada de jogo automatizada da linha E2E/UI (dono Pôti, prazo 2026-12-21 vencido, fora do escopo visual da passada de 2026-12-22). A linha Visual/regressão não tem GAP, com gate pixel conferido em 2026-12-22.
 
 ## Elevação onda 6 — 16/12/2026 (piso v2.28, regras 46-48, F61-F71)
 
@@ -55,8 +55,7 @@ Pausa design 10:26 respeitada: nenhuma mudança visual/interface; axe/visual
 são testes sobre a UI existente. coverage thresholds 93/86/93/94 (medido 96,0/89,3/96,9/97,7 em src/engine); mutacao dirigida 3 break 100; axe+visual snapshot; perf budget; frescor atualizado_em nos 3 cenarios + workflow frescor-dados semanal 180d; innerHTML zero.
 Snapshot local: coleta por tarball do HEAD remoto + .git sincronizado em
 ~/workspace/github-repos após o push (verificação piso-*).
-Restante honesto: GAPs das demais camadas seguem abertos com dono/prazo;
-screenshot pixel, pentest, dispositivo e responsivo não são declarados.
+Restante honesto atualizado em 2026-12-22 (frente C1 visual): screenshot pixel tem gate real citado na linha Visual/regressão. Pentest, dispositivo e responsivo constam como evidência nas linhas próprias. Segue aberto só o GAP da jornada de jogo automatizada na linha E2E/UI, com dono e prazo vencido registrados na própria linha, fora do escopo visual desta passada.
 
 ## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
 

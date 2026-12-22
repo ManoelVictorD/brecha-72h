@@ -69,3 +69,7 @@ migração do legado, exportar, apagar com cópia antiga indecifrável e
 degradação sem gravar em claro. Interface e identidade visual sem
 mudança de desenho; só o botão de apagar dados do aparelho foi
 acrescentado onde faltava, nas classes já existentes.
+
+## ESP-20: runbook e taxa de queima (2026-12-22)
+
+Procedimento de incidente deste projeto em [`docs/RUNBOOK.md`](RUNBOOK.md): sintomas reais da stack, onde olhar logs, métricas e health, diagnóstico passo a passo, mitigação, rollback, alerta por taxa de queima do orçamento de erro do SLO de 99% (14,4x em 1 h/5 min e 6x em 6 h/30 min, com a tradução para a medição real do projeto), escalação e pós-incidente. Gate executável no CI em `tests/runbook-esp20.test.ts` cobra as seções obrigatórias e os limiares numéricos.

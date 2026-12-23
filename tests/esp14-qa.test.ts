@@ -11,7 +11,7 @@ import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-const CFG = {"repo": "brecha-72h", "rootRel": "..", "html": "index.html", "cssFiles": ["elevacao-a11y.css", "src/style.css"], "dataFiles": [], "storageKeys": [], "sw": [], "manifest": [], "enginesNode": ">=24.24.0", "snapshotFile": null, "budgetGzip": 0};
+const CFG = {"repo": "brecha-72h", "rootRel": "..", "html": "index.html", "cssFiles": ["elevacao-a11y.css", "src/style.css", "src/styles/01-base-botoes-home.css", "src/styles/02-fichas-calculadora.css", "src/styles/03-jogo-sala-de-crise.css", "src/styles/04-relatorio-responsivo.css"], "dataFiles": [], "storageKeys": [], "sw": [], "manifest": [], "enginesNode": ">=24.24.0", "snapshotFile": null, "budgetGzip": 0};
 const ROOT = process.env.ESP14_ROOT
   ? resolve(process.env.ESP14_ROOT)
   : resolve(dirname(fileURLToPath(import.meta.url)), CFG.rootRel);

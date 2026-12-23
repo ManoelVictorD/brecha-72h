@@ -1,0 +1,207 @@
+/* ==========================================================================
+   Brecha 72h — identidade visual: "Sala de crise / jornal de urgência"
+   Um dossiê de sala de crise: o relógio correndo, a urgência legal,
+   o documento. Papel, tinta, carmim. Sem gradiente, sem vidro,
+   sem "dashboard de IA" — urgência por tipografia e cor, não por enfeite.
+
+   Paleta
+   --paper    #FAFAF9  fundo papel
+   --surface  #FFFFFF  superfícies (fichas, cartões)
+   --ink      #111111  tinta — títulos e texto principal
+   --ink-soft #292524  texto de corpo secundário
+   --muted    #57534E  texto secundário (contraste AA sobre papel)
+   --faint    #78716C  só decorativo / metadados (nunca texto corrido)
+   --carmine  #B91C1C  acento primário — countdown, alertas, ações
+   --carmine-dark #7F1D1D  estado crítico
+   --carmine-soft #FEF2F2  superfícies de destaque / alerta
+   --line     #E7E5E4  linhas e bordas
+   --line-strong #D6D3D1 bordas de inputs e ênfase
+
+   Tipografia
+   --serif  Georgia / Libre Caslon — títulos, manchetes, números de destaque
+   --mono   ui-monospace / JetBrains Mono — countdown, timestamps, prazos,
+            rótulos, metadados (números tabulares)
+   --sans   Inter / system-ui — corpo
+   ========================================================================== */
+:root {
+  --paper: #fafaf9;
+  --surface: #ffffff;
+  --ink: #111111;
+  --ink-soft: #292524;
+  --muted: #57534e;
+  --faint: #78716c;
+  --carmine: #b91c1c;
+  --carmine-dark: #7f1d1d;
+  --carmine-soft: #fef2f2;
+  --line: #e7e5e4;
+  --line-strong: #d6d3d1;
+  --radius: 6px;
+  --serif: Georgia, "Libre Caslon Text", "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* Régua de capa do dossiê: filete carmim no topo da página. */
+  border-top: 4px solid var(--carmine);
+}
+
+#app {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  color: var(--ink);
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Foco sempre visível (acessibilidade): anel carmim, nunca só cor. */
+:focus-visible {
+  outline: 2px solid var(--carmine);
+  outline-offset: 2px;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-block;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 12px 20px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--carmine);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--carmine);
+  border-color: var(--carmine);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--carmine-dark);
+  border-color: var(--carmine-dark);
+  color: #ffffff;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.btn-ghost:hover {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-small {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* ---------- Home: capa do dossiê ---------- */
+.hero {
+  padding: 28px 0 8px;
+  border-bottom: 3px double var(--ink);
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  color: var(--carmine);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.hero-title::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  background: var(--carmine);
+  margin-top: 12px;
+}
+
+.hero-sub {
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+}
+
+.legal-note {
+  font-size: 0.88rem;
+  color: var(--muted);
+  background: var(--carmine-soft);
+  border-left: 3px solid var(--carmine);
+  padding: 12px 14px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.section-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 32px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+

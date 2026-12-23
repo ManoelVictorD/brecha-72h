@@ -1,0 +1,199 @@
+/* ---------- Jogo: sala de crise ---------- */
+.game-header {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--carmine);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.clock-wrap {
+  flex: 0 0 150px;
+}
+
+.clock-canvas {
+  width: 150px;
+  height: 150px;
+  display: block;
+}
+
+.meters {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.meter-value {
+  font-family: var(--mono);
+  color: var(--carmine);
+}
+
+.meter-bar {
+  height: 10px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* Medidores em escala de tinta → carmim: bom = tinta, médio = carmim,
+   crítico = carmim escuro. Nunca depende só de cor: o valor % está em mono. */
+.fill-good {
+  background: var(--ink);
+}
+
+.fill-mid {
+  background: var(--carmine);
+}
+
+.fill-bad {
+  background: var(--carmine-dark);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.chip {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.chip-ok {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.chip-warn {
+  border-color: var(--carmine);
+  color: var(--carmine);
+}
+
+.event-progress {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.consequence {
+  background: var(--carmine-soft);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--carmine);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.consequence strong {
+  color: var(--carmine);
+}
+
+.event-box {
+  margin-bottom: 18px;
+}
+
+.event-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.event-text {
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+
+.cards {
+  display: grid;
+  gap: 12px;
+}
+
+/* Cartas de decisão: fichas de processo. */
+.card-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, border-left-color 0.15s, transform 0.1s;
+}
+
+.card-btn:hover {
+  border-color: var(--carmine);
+  border-left-color: var(--carmine);
+  transform: translateY(-1px);
+}
+
+.card-btn:focus-visible {
+  outline: 2px solid var(--carmine);
+  outline-offset: 2px;
+}
+
+.card-title {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.card-text {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.card-meta {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--carmine);
+  margin-bottom: 4px;
+}
+
+.card-refs {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+

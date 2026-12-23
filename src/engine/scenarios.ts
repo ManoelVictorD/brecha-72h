@@ -58,7 +58,7 @@ const eventSchema = z
   })
   .strict();
 
-export const scenarioSchema = z
+const scenarioSchema = z
   .object({
     id: z.string().min(1),
     atualizado_em: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),

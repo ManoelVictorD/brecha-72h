@@ -21,8 +21,8 @@ import type {
   Scenario,
 } from './types';
 
-export const TOTAL_HOURS = 72;
-export const MAX_SCORE = 1000;
+const TOTAL_HOURS = 72;
+const MAX_SCORE = 1000;
 
 /** Prazo legal de comunicação do incidente: 3 dias úteis ≈ 72h corridas (treino). */
 export const ANPD_DEADLINE_HOURS = 72;
@@ -67,7 +67,7 @@ function snapshot(state: GameState): GameStateSnapshot {
 }
 
 /** A carta pode aparecer neste estado? (condições de flag/medidor). */
-export function cardIsAvailable(state: GameState, card: Card): boolean {
+function cardIsAvailable(state: GameState, card: Card): boolean {
   const c = card.condition;
   if (!c) return true;
   if (c.flag && !state.flags.includes(c.flag)) return false;
@@ -334,19 +334,6 @@ export function buildReport(state: GameState, scenario: Scenario): GameReport {
     mistakes,
     articlesCited: articles,
   };
-}
-
-/**
- * Re-simula uma decisão alternativa a partir de um ponto da linha do tempo.
- * Recebe o estado ANTES da decisão `logIndex` e a carta alternativa, e devolve
- * o estado resultante — base do modo "rever decisão".
- */
-export function simulateAlternative(
-  stateBefore: GameState,
-  scenario: Scenario,
-  alternativeCard: Card,
-): GameState {
-  return applyDecision(stateBefore, scenario, alternativeCard);
 }
 
 /** Reconstrói o estado do jogo logo antes da decisão de índice `logIndex`. */

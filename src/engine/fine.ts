@@ -42,8 +42,8 @@
 import type { DamageDegree, Grade } from './types';
 
 export const FINE_CAP_CENTS = 50_000_000_00; // R$ 50.000.000,00 — LGPD, art. 52, II
-export const FINE_MAX_PERCENT_BPS = 200; // 2% do faturamento — LGPD, art. 52, II
-export const WAIVE_APPEAL_DISCOUNT_PERCENT = 25; // renúncia recursal + pagamento em 20 dias úteis
+const FINE_MAX_PERCENT_BPS = 200; // 2% do faturamento — LGPD, art. 52, II
+const WAIVE_APPEAL_DISCOUNT_PERCENT = 25; // renúncia recursal + pagamento em 20 dias úteis
 
 /** Faixas de alíquota do Apêndice I (em pontos-base: 1 bp = 0,01%). */
 const RATE_BANDS_BPS: Record<Grade, { min: number; max: number }> = {

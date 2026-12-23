@@ -13,7 +13,7 @@ export type Grade = 'leve' | 'media' | 'grave';
 export type DamageDegree = 0 | 1 | 2 | 3;
 
 /** Efeitos de uma carta sobre os medidores do jogo (0–100). */
-export interface Effects {
+interface Effects {
   /** Contenção do incidente (isolar, cortar acesso, parar o vazamento). */
   containment?: number;
   /** Preservação de evidência (logs, imagens forenses, cadeia de custódia). */
@@ -23,7 +23,7 @@ export interface Effects {
 }
 
 /** Condição para uma carta aparecer em um evento. */
-export interface CardCondition {
+interface CardCondition {
   /** A carta só aparece se esta flag tiver sido marcada por uma decisão anterior. */
   flag?: string;
   /** A carta só aparece se esta flag NÃO tiver sido marcada. */
@@ -35,7 +35,7 @@ export interface CardCondition {
 }
 
 /** Qualidade pedagógica da carta (para o relatório final de acertos/erros). */
-export type CardQuality = 'boa' | 'ruim' | 'neutra';
+type CardQuality = 'boa' | 'ruim' | 'neutra';
 
 export interface Card {
   id: string;
@@ -75,7 +75,7 @@ export interface GameEvent {
   cards: Card[];
 }
 
-export interface WinCriteria {
+interface WinCriteria {
   minContainment: number;
   minEvidence: number;
   requireAnpd: boolean;
@@ -104,7 +104,7 @@ export interface Scenario {
   win: WinCriteria;
 }
 
-export interface LogEntry {
+interface LogEntry {
   /** Horas já gastas quando a decisão foi tomada (0–72). */
   hour: number;
   eventId: string;
@@ -129,7 +129,7 @@ export interface GameStateSnapshot {
   holdersNotifiedAtHour: number | null;
 }
 
-export type GameStatus = 'playing' | 'won' | 'lost';
+type GameStatus = 'playing' | 'won' | 'lost';
 
 export interface GameState extends GameStateSnapshot {
   scenarioId: string;

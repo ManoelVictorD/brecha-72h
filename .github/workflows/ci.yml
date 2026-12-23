@@ -37,6 +37,8 @@ jobs:
 
       - name: Lint
         run: npm run lint
+      - name: Código morto e dependência sem uso (Knip)
+        run: npm run knip
 
       - name: Testes
         run: npm run test:coverage

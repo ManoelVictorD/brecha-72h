@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/main.ts",
+    "src/**/*.test.ts",
+    "scripts/*.mjs",
+    "tests/**/*.ts",
+    "tests/**/*.js",
+    "fuzz/*.ts"
+  ],
+  "project": [
+    "src/**/*.ts",
+    "scripts/**/*.mjs",
+    "fuzz/**/*.ts"
+  ],
+  "ignoreDependencies": [
+    "k6",
+    "playwright-core",
+    "pngjs"
+  ]
+}

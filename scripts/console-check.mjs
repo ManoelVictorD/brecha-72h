@@ -329,29 +329,62 @@ async function main() {
       // inicial e o jogo carrega os cenários).
       await sleep(settleMs);
 
-      // Interação básica (A39): abrir o primeiro cenário e abandonar a
-      // partida (volta à tela inicial) — cada passo com pausa para o app
-      // reagir. Um elemento ausente só é registrado no log: a falha do
-      // check é só o console com mensagens, nunca a interação.
+      // Jornada de jogo completa (E2E/UI, fechamento 2026-12-23):
+      // abrir o primeiro cenario, decidir carta a carta ate o
+      // relatorio final, conferir placar e voltar ao inicio. Passo
+      // ausente reprova o check: jornada quebrada nao passa em
+      // silencio. O console continua exigindo zero mensagens (A39).
       const interaction = await evalJs(`(async () => {
         const out = [];
+        const falhas = [];
         const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
         const clickByText = (text) => {
           const el = [...document.querySelectorAll('button')].find((b) =>
             b.textContent.includes(text),
           );
-          if (!el) { out.push('ausente: botão "' + text + '"'); return false; }
+          if (!el) { falhas.push('ausente: botao "' + text + '"'); return false; }
           el.click();
           out.push('clique: "' + text + '"');
           return true;
         };
         clickByText('Jogar este cenário');
-        await sleepMs(1000);
-        clickByText('Abandonar partida');
-        await sleepMs(1000);
-        return out;
+        await sleepMs(800);
+        let decisoes = 0;
+        for (let passo = 0; passo < 40; passo += 1) {
+          if (document.querySelector('.report-title')) break;
+          const carta = document.querySelector('.card-btn');
+          if (!carta) { falhas.push('sem carta nem relatorio no passo ' + passo); break; }
+          carta.click();
+          decisoes += 1;
+          await sleepMs(350);
+        }
+        out.push('decisoes: ' + decisoes);
+        if (decisoes === 0) falhas.push('nenhuma decisao tomada');
+        const titulo = document.querySelector('.report-title');
+        if (!titulo) falhas.push('relatorio final nao apareceu');
+        else out.push('relatorio: ' + titulo.textContent.trim());
+        const placar = document.querySelector('.report-score');
+        if (!placar || !/pontos/.test(placar.textContent)) {
+          falhas.push('placar final ausente');
+        } else {
+          out.push('placar: ' + placar.textContent.trim());
+        }
+        clickByText('Voltar ao início');
+        await sleepMs(800);
+        if (!document.body.textContent.includes('Escolha o incidente')) {
+          falhas.push('nao voltou a tela inicial');
+        }
+        return { out, falhas };
       })()`);
-      for (const line of interaction ?? []) console.log(`  interação: ${line}`);
+      for (const line of interaction?.out ?? []) console.log(`  jornada: ${line}`);
+      if ((interaction?.falhas ?? []).length > 0) {
+        for (const falha of interaction.falhas) {
+          console.log(`  jornada FALHOU: ${falha}`);
+        }
+        exitCode = 1;
+      } else {
+        console.log('Jornada E2E PASSA: cenario, decisoes, relatorio e retorno.');
+      }
 
       await sleep(2000); // última janela para mensagens tardias
 

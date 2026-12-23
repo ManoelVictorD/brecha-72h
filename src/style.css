@@ -778,3 +778,34 @@ header{border-bottom:4px solid #b91c1c}
 .estado-carregando-barra{display:block;width:min(420px,80%);height:14px;border-radius:7px;background:currentColor;opacity:.18}
 @keyframes estado-girar{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.estado-carregando-spinner{animation:none}}
+
+/* ESP-16 (2026-12-23): modo de cores forcadas do sistema. Estado,
+   foco e selecao nunca dependem so de cor de fundo ou sombra:
+   borda, contorno e estilo de linha em cores do sistema. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  a { color: LinkText; }
+  button, input, select, textarea {
+    border: 1px solid ButtonText; color: ButtonText; background: Canvas;
+  }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText;
+  }
+  .chip-ok,
+  .chip-warn,
+  .card-btn,
+  .scenario-card,
+  .consequence {
+    border: 1px solid CanvasText; color: CanvasText; background: Canvas;
+    forced-color-adjust: auto;
+  }
+  .chip-ok { outline: 1px solid Highlight; }
+  .chip-warn { border-style: dashed; }
+  .fill-good { background: Highlight; }
+  .fill-mid { background: GrayText; }
+  .fill-bad { background: CanvasText; }
+  [aria-current], [aria-selected="true"], [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  svg, canvas { forced-color-adjust: auto; }
+}

@@ -45,19 +45,52 @@ proporcional a esse escopo.
 
 ## Comando de incidente (ESP-10, 2026-12-25)
 
-Referencia: Google SRE Workbook, gestao de incidente com papeis nomeados.
-Cenario deste projeto: site do jogo adulterado no GitHub Pages, cenario do jogo com regra legal errada ou segredo de CI vazado.
+O Brecha 72h é um jogo local de treino do relógio legal da LGPD, publicado
+no GitHub Pages, sem servidor, sem conta e com recordes apenas no
+`localStorage` do navegador. Por isso, incidente aqui não é vazamento de
+base de jogadores: é a página publicada divergir do código revisado, um
+cenário ensinar prazo ou dever errado diante da ANPD e dos titulares, ou
+credencial de automação aparecer onde não devia. A referência de papéis
+nomeados vem do Google SRE Workbook, adaptada a um mantenedor único.
 
-- **Comandante do incidente:** Manoel Victor Duarte, mantenedor. Decide
-  conter, reverter ou despublicar, e declara o fim do incidente. Se ele
-  estiver indisponivel, ninguem publica correcao em nome do projeto: o
-  estado seguro e conter e aguardar, nunca improvisar publicacao.
-- **Operacoes:** quem executa a contencao e a correcao, hoje o proprio
-  mantenedor com apoio da Poti. Registra cada acao com horario e HEAD.
-- **Comunicacao:** quem avisa quem reportou e, se houver dado de terceiro
-  envolvido, prepara a comunicacao devida. Hoje o mantenedor, pelo canal
-  do `SECURITY.md`, sem prometer prazo que nao possa cumprir.
-- **Documento vivo do estado:** uma unica nota do incidente com sintoma,
-  alcance, decisoes, horarios e HEAD afetado e corrigido, atualizada a
-  cada mudanca de estado ate o encerramento. Sem documento vivo, o
-  incidente nao esta sob comando.
+### Quando o relógio deste documento começa
+
+Declara-se incidente se qualquer um destes sinais se confirmar: o
+workflow de disponibilidade aponta a página fora ou com conteúdo que não
+corresponde ao `main`; a varredura de segredos acusa material novo; um
+relato chega para victorduarterabelo@gmail.com com o assunto
+`[brecha-72h] Vulnerabilidade de segurança`; ou uma carta de decisão do
+jogo passa a premiar conduta contrária à preservação de evidência, à
+contenção ou à comunicação no prazo legal treinado. Suspeita ainda não
+confirmada vira investigação com hora registrada, não anúncio público.
+
+### Quem faz o quê
+
+Manoel Victor Duarte é o comandante do incidente e a única pessoa que
+autoriza despublicar, reverter ou encerrar o caso. Operações fica com o
+mantenedor, apoiado pela Pôti na leitura de workflows, comparação de
+HEAD e preparo da correção, sem publicar por conta própria. Comunicação
+também é do mantenedor: responde a quem relatou em até cinco dias úteis,
+como promete o `SECURITY.md`, e separa com clareza o incidente real do
+projeto do incidente fictício jogado na tela. Se Manoel estiver
+indisponível, contém-se e aguarda-se; ninguém improvisa publicação em
+nome do jogo.
+
+### Contenção e volta ao estado bom
+
+Primeiro congela-se nova publicação pelo workflow de Pages e guarda-se o
+HEAD suspeito. Se a página estiver adulterada, republica-se a partir do
+último commit íntegro conhecido e confere-se a página ao vivo como
+visitante, incluindo abertura dos três cenários. Se o erro for de regra
+do jogo, corrige-se o JSON do cenário validado por Zod, com teste que
+reproduza a decisão errada antes da correção. Segredo exposto é revogado
+na origem antes de qualquer limpeza de histórico. A reversão só termina
+quando CI, varredura de segredos e leitura da página publicada concordam.
+
+### Documento vivo
+
+O estado fica numa nota única do incidente, aberta na declaração e
+atualizada a cada mudança: sinal que disparou, hora, HEAD afetado, carta
+ou cenário envolvido, decisão do comandante, contenção aplicada e prova
+da página restaurada. Sem essa nota atualizada, o caso não é dado como
+sob comando nem como encerrado.

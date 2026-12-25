@@ -102,14 +102,14 @@ function evaluateEnd(scenario: Scenario, state: GameState): void {
     failures.push('a ANPD nunca foi comunicada (LGPD, art. 48)');
   } else if (win.requireAnpd && (state.anpdNotifiedAtHour as number) > ANPD_DEADLINE_HOURS) {
     failures.push(
-      `a ANPD só foi comunicada na hora ${state.anpdNotifiedAtHour} — depois do prazo de 72h (LGPD, art. 48)`,
+      `a ANPD só foi comunicada na hora ${state.anpdNotifiedAtHour}, depois do prazo de 72h (LGPD, art. 48)`,
     );
   }
   if (win.requireHolders && state.holdersNotifiedAtHour === null) {
     failures.push('os titulares afetados nunca foram comunicados (LGPD, art. 48)');
   } else if (win.requireHolders && (state.holdersNotifiedAtHour as number) > ANPD_DEADLINE_HOURS) {
     failures.push(
-      `os titulares só foram comunicados na hora ${state.holdersNotifiedAtHour} — depois do prazo de 72h (LGPD, art. 48)`,
+      `os titulares só foram comunicados na hora ${state.holdersNotifiedAtHour}, depois do prazo de 72h (LGPD, art. 48)`,
     );
   }
   if (state.reputation < win.minReputation) {
@@ -231,7 +231,7 @@ export function applyDecision(
     next.loseReason =
       'O relógio zerou antes de concluir a resposta: 72 horas se passaram e o ' +
       'incidente ficou sem desfecho. Na prática, a ANPD e os titulares já teriam ' +
-      'sido comunicados por terceiros — ou pela imprensa.';
+      'sido comunicados por terceiros, ou pela imprensa.';
     return next;
   }
   if (next.hoursRemaining <= 0) next.hoursRemaining = 0;

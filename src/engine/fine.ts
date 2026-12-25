@@ -195,7 +195,7 @@ export function calculateFine(input: FineInput): FineBreakdown {
   } else {
     baseCents = Math.floor((revenueCents * rateBps) / 10_000);
     steps.push(
-      `Valor-base = ${formatRate(rateBps)} × faturamento (sem tributos) — ` +
+      `Valor-base = ${formatRate(rateBps)} × faturamento (sem tributos), ` +
         `infração ${gradeLabel}, grau do dano ${input.damageDegree}/3 ` +
         `(Apêndice I da Res. CD/ANPD nº 4/2023).`,
     );

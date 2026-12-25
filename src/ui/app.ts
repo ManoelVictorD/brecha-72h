@@ -93,13 +93,13 @@ export class App {
       el(
         'p',
         'hero-sub',
-        'Resposta a incidente se aprende em PDF. Aqui você treina o relógio legal da LGPD sob pressão: 72 horas, ANPD, titulares, preservação de evidência. Cada decisão custa horas — e muda o desfecho.',
+        'Resposta a incidente se aprende em PDF. Aqui você treina o relógio legal da LGPD sob pressão: 72 horas, ANPD, titulares, preservação de evidência. Cada decisão custa horas, e muda o desfecho.',
       ),
     );
     const note = el(
       'p',
       'legal-note',
-      'O relógio de 72 horas é o relógio de treino do jogo. A regra real: a LGPD (art. 48) e a Resolução CD/ANPD nº 15/2024 (art. 6º) exigem comunicar o incidente à ANPD e aos titulares em até 3 dias úteis da ciência de que dados pessoais foram afetados. A calculadora de multa é uma estimativa educativa — não é parecer jurídico.',
+      'O relógio de 72 horas é o relógio de treino do jogo. A regra real: a LGPD (art. 48) e a Resolução CD/ANPD nº 15/2024 (art. 6º) exigem comunicar o incidente à ANPD e aos titulares em até 3 dias úteis da ciência de que dados pessoais foram afetados. A calculadora de multa é uma estimativa educativa, não é parecer jurídico.',
     );
     hero.append(note);
     wrap.append(hero);
@@ -116,7 +116,7 @@ export class App {
     const footer = el(
       'p',
       'footer-note',
-      'Jogo 100% local: nenhum dado sai do seu navegador. Recordes ficam salvos neste aparelho. Conteúdo educativo sobre a LGPD — em caso de incidente real, acione seu encarregado (DPO) e assessoria jurídica.',
+      'Jogo 100% local: nenhum dado sai do seu navegador. Recordes ficam salvos neste aparelho. Conteúdo educativo sobre a LGPD, em caso de incidente real, acione seu encarregado (DPO) e assessoria jurídica.',
     );
     wrap.append(footer);
     this.root.append(wrap);
@@ -176,7 +176,7 @@ export class App {
         el(
           'span',
           'muted',
-          ` — melhor: ${record.bestScore} pontos · ${record.wins}/${record.plays} vitórias`,
+          `, melhor: ${record.bestScore} pontos · ${record.wins}/${record.plays} vitórias`,
         ),
       );
       list.append(item);
@@ -214,12 +214,12 @@ export class App {
 
   private fineCalculatorSection(): HTMLElement {
     const section = el('section', 'fine-section');
-    section.append(el('h2', 'section-title', 'Calculadora de multa — estimativa educativa'));
+    section.append(el('h2', 'section-title', 'Calculadora de multa, estimativa educativa'));
     section.append(
       el(
         'p',
         'muted',
-        'Metodologia da Resolução CD/ANPD nº 4/2023 (dosimetria): valor-base = alíquota × faturamento (sem tributos), ajustado por agravantes e atenuantes, limitado a 2% do faturamento e a R$ 50 milhões por infração (LGPD, art. 52, II). Estimativa educativa — não é parecer jurídico.',
+        'Metodologia da Resolução CD/ANPD nº 4/2023 (dosimetria): valor-base = alíquota × faturamento (sem tributos), ajustado por agravantes e atenuantes, limitado a 2% do faturamento e a R$ 50 milhões por infração (LGPD, art. 52, II). Estimativa educativa, não é parecer jurídico.',
       ),
     );
 
@@ -250,10 +250,10 @@ export class App {
 
     const damageSelect = el('select', 'input') as HTMLSelectElement;
     const damageOptions: Array<[string, string]> = [
-      ['0', '0 — sem dano relevante'],
-      ['1', '1 — dano baixo'],
-      ['2', '2 — dano significativo'],
-      ['3', '3 — dano alto'],
+      ['0', '0, sem dano relevante'],
+      ['1', '1, dano baixo'],
+      ['2', '2, dano significativo'],
+      ['3', '3, dano alto'],
     ];
     for (const [value, label] of damageOptions) {
       const option = el('option', '', label) as HTMLOptionElement;
@@ -261,7 +261,7 @@ export class App {
       damageSelect.append(option);
     }
     damageSelect.value = '2';
-    const damageLabel = el('label', 'field-label', 'Grau do dano (0–3)');
+    const damageLabel = el('label', 'field-label', 'Grau do dano (0 a 3)');
     damageLabel.append(damageSelect);
 
     const checks = el('div', 'fine-checks');
@@ -545,14 +545,14 @@ export class App {
 
     // Decisões com "rever decisão"
     const decisions = el('section', 'decisions-section');
-    decisions.append(el('h3', 'section-title', 'Suas decisões — e o que teria acontecido'));
+    decisions.append(el('h3', 'section-title', 'Suas decisões, e o que teria acontecido'));
     const finalState = this.state;
     report.timeline.forEach((entry, index) => {
       const item = el('div', 'decision-item');
       const qualityLabel =
         entry.quality === 'boa' ? '✓ Acertou' : entry.quality === 'ruim' ? '✗ Errou' : '• Neutra';
       item.append(
-        el('p', 'decision-head', `Hora ${entry.hour} · ${entry.eventTitle} — ${qualityLabel}`),
+        el('p', 'decision-head', `Hora ${entry.hour} · ${entry.eventTitle}, ${qualityLabel}`),
         el('p', 'decision-title', entry.cardTitle),
         el('p', 'decision-consequence', entry.consequence),
         el('p', 'decision-reason', entry.qualityReason),
@@ -579,7 +579,7 @@ export class App {
           line.append(
             el('strong', '', alt.title),
             document.createTextNode(
-              ` — −${alt.costHours}h · contenção ${altState.containment}% · evidência ${altState.evidence}% · reputação ${altState.reputation}% — ${alt.consequence}`,
+              `, −${alt.costHours}h · contenção ${altState.containment}% · evidência ${altState.evidence}% · reputação ${altState.reputation}%, ${alt.consequence}`,
             ),
           );
           altBox.append(line);
@@ -600,7 +600,7 @@ export class App {
         const li = el('li', '');
         li.append(
           el('strong', '', item.title),
-          document.createTextNode(` — ${item.detail}`),
+          document.createTextNode(`, ${item.detail}`),
         );
         list.append(li);
       }
@@ -613,7 +613,7 @@ export class App {
         const li = el('li', '');
         li.append(
           el('strong', '', item.title),
-          document.createTextNode(` — ${item.detail}`),
+          document.createTextNode(`, ${item.detail}`),
         );
         list.append(li);
       }
@@ -633,7 +633,7 @@ export class App {
       el(
         'p',
         'muted',
-        'Fontes: Lei nº 13.709/2018 (LGPD), arts. 46, 48, 50 e 52; Resolução CD/ANPD nº 4/2023 (dosimetria); Resolução CD/ANPD nº 15/2024 (comunicação de incidente, prazo de 3 dias úteis). Estimativas educativas — não constituem parecer jurídico.',
+        'Fontes: Lei nº 13.709/2018 (LGPD), arts. 46, 48, 50 e 52; Resolução CD/ANPD nº 4/2023 (dosimetria); Resolução CD/ANPD nº 15/2024 (comunicação de incidente, prazo de 3 dias úteis). Estimativas educativas, não constituem parecer jurídico.',
       ),
     );
     wrap.append(articles);

@@ -123,9 +123,9 @@ export function drawTimeline(
   ctx.fillStyle = MUTED;
   ctx.font = `700 11px ${MONO}`;
   ctx.textAlign = 'left';
-  ctx.fillText('0h — incidente', pad, y - 18);
+  ctx.fillText('0h, incidente', pad, y - 18);
   ctx.textAlign = 'right';
-  ctx.fillText('72h — prazo', width - pad, y - 18);
+  ctx.fillText('72h, prazo', width - pad, y - 18);
 
   // Pontos das decisões — acerto = tinta, erro = carmim, neutra = cinza.
   const colors = { boa: INK, ruim: CARMINE, neutra: MUTED } as const;

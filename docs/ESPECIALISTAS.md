@@ -124,3 +124,17 @@ superficie inexistente nomeada, nunca por improbabilidade.
 | CSP da pagina (`index.html`) | `default-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'` | jogo nao chama rede nem envia formulario |
 | Armazenamento local | cofre AES-GCM 256 com chave nao extraivel no IndexedDB; sem WebCrypto ou IndexedDB nada grava em claro | falha fechada, sem texto claro de reserva |
 | Dependencias de runtime | nenhuma dependencia de producao no `package.json`, so ferramentas de desenvolvimento | superficie minima publicada |
+
+## ESP-15 a ESP-21 em 2026-12-27
+
+Conferencia das sete praticas no treinador de incidente com prazo de
+72 horas. Imagem de conteudo nao existe na tela do cenario, entao
+srcset e sizes ficam sem superficie (ESP-15 N/A). O titulo da unica
+pagina nomeia o treinador e o prazo (ESP-16). A navegacao abortada de
+proposito no roteiro visual ganhou justificativa no proprio catch, e a
+varredura nao achou outro bloco vazio (ESP-17). Nasceu o .env.example
+com as variaveis dos scripts e do fuzz, sem valor real (ESP-18). A
+revisao de dependencias do pull request passou a reprovar severidade
+alta, nao apenas listar (ESP-19). O SLO ganhou o criterio de chamado
+humano amarrado a contagem errada do prazo (ESP-20). Nao ha treino nem
+inferencia: o cenario e regra deterministica (ESP-21 N/A).
